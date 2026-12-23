@@ -41,7 +41,34 @@ body .panel,#trial-app .stats div{background:var(--surface);color:var(--ink);bor
 <h3>Histórico neste aparelho</h3><div id="listaAval" class="wide small"></div></section>
 <section id="agenda" class="panel addon"><div class="fields"><div><label>Data da atividade</label><input id="taskData" type="date"></div><div><label>Fazenda / pivô</label><input id="taskArea" placeholder="Pivô 04"></div><div><label>Atividade</label><select id="taskTipo"><option>Plantio</option><option>Avaliação de emergência</option><option>Avaliação de distribuição</option><option>Inspeção de campo</option><option>Florescimento</option><option>Despendoamento</option></select></div><div><label>Observação</label><input id="taskNota" placeholder="Ex.: conferir população"></div></div><div class="actions"><button id="addTask">Adicionar à agenda</button></div><div id="listaTask" class="wide small"></div></section>
 <section id="flores" class="panel"><style>
-#flores .fl-block{background:var(--well);border:1px solid var(--border);border-radius:10px;padding:16px;margin:14px 0}
+body #flores.panel{padding:0;background:transparent;border:0}
+#flores #fl-app{--fl-accent:#adeda6;--fl-surface:#202927;--fl-border:#394d43}
+#flores .fl-block{background:var(--fl-surface);border:1px solid var(--fl-border);border-radius:14px;padding:clamp(14px,2vw,22px);margin:14px 0}
+#flores #fl-app>h2{font-size:1.36rem;margin-bottom:8px;color:var(--fl-accent)}
+#flores #fl-app>.small{max-width:800px}
+#flores .fl-block h3{display:flex;align-items:center;gap:9px}
+#flores .fl-block h3:before{content:'';width:5px;height:19px;background:#83c581;border-radius:3px}
+#flores #fl-results{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+#flores #fl-results .stat{background:#19251f;border:1px solid #45644c;border-radius:11px;padding:12px;min-height:96px}
+#flores #fl-results .stat:first-child{background:#264633;border-color:#6b9b70}
+#flores #fl-results .stat strong{font-size:clamp(1.0rem,2.1vw,1.65rem);overflow-wrap:anywhere;line-height:1.2}
+#flores #fl-results .stat span{font-size:.79rem}
+#flores .fl-summary-text{padding:11px 13px;background:#18251e;border-radius:9px;line-height:1.55;margin:12px 0;font-size:.9rem}
+#flores .fl-summary-text p{margin:5px 0}
+#flores .fl-chart-toolbar{margin:14px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#flores .fl-chart-toolbar button{padding:7px 10px;min-height:34px;font-size:.8rem}
+#flores .fl-chart-toolbar span{font-weight:650;font-size:.86rem;margin-right:auto}
+#flores .fl-legend label{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#17221d;border:1px solid #415348;border-radius:8px;margin:0;cursor:pointer;align-self:stretch;font-weight:500}
+#flores .fl-legend input[type=checkbox]{width:18px;height:18px;flex-shrink:0;accent-color:#a8dfa2;padding:0;margin:0}
+#flores #fl-point-info{min-height:42px;line-height:1.45;padding:9px 11px;border:1px solid #415348;border-radius:8px;color:#d3e2d5;font-size:.85rem;margin:10px 0;background:#18231d}
+#flores table th{white-space:nowrap;background:#24382e;color:#c6e2c9;font-size:.78rem;padding:9px 8px}
+#flores table td{padding:11px 8px}
+#flores .fl-table td:first-child{min-width:146px}
+#flores .fl-status{background:#23372b;color:#dcebdc;border-left:4px solid #83bd86}
+#flores .fl-status[data-closed=true]{background:#413723;color:#fae5b5;border-left-color:#dbb468}
+#flores .fl-block summary{font-weight:650;color:var(--fl-accent);cursor:pointer}
+@media(max-width:850px){#flores #fl-results{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){#flores #fl-results .stat{padding:10px;min-height:84px}#flores .fl-legend{display:grid;grid-template-columns:1fr}#flores .fl-chart-toolbar span{width:100%}#flores .fl-chart-toolbar button{flex:1}}
 #flores .fl-block h3{margin:0 0 12px;font-size:1.05rem}
 #flores .fl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 #flores .fl-grid>*{min-width:0;margin:0}#flores .fl-chart{width:100%;height:360px;border-radius:8px;background:#181e1e}
@@ -61,15 +88,15 @@ body .panel,#trial-app .stats div{background:var(--surface);color:var(--ink);bor
 <p class="small">Dados e histórico são mantidos neste navegador. O nome informado identifica o operador, mas não constitui autenticação nem trilha de auditoria inviolável.</p></div>
 <p id="fl-status" class="fl-status" role="status" aria-live="polite">Crie ou selecione um ensaio para começar.</p>
 <div id="fl-work" hidden>
-<div class="fl-actions fl-editor"><button id="fl-close" class="secondary" type="button">Finalizar ensaio</button><button id="fl-export" class="secondary" type="button">Exportar dados CSV</button><button id="fl-print" class="secondary" type="button">Imprimir / PDF</button></div>
+<div class="fl-actions fl-editor"><button id="fl-close" class="secondary" type="button">Finalizar ensaio</button><button id="fl-rename" class="secondary" type="button">Renomear ensaio</button><button id="fl-export" class="secondary" type="button">Exportar dados CSV</button><button id="fl-print" class="secondary" type="button">Imprimir / PDF</button></div>
 <div class="fl-block"><h3>Parentais e datas de plantio</h3><div class="wide"><table><thead><tr><th>Linha</th><th>Genótipo</th><th>Plantio</th><th>Ações</th></tr></thead><tbody id="fl-lines"></tbody></table></div>
 <form id="fl-line-form" class="fl-editor"><div class="fields three"><label>Tipo de parental<select id="fl-role"><option value="F">Fêmea</option><option value="M">Macho</option></select></label><label>Genótipo<input id="fl-gen" required maxlength="100"></label><label>Data de plantio<input id="fl-plant" type="date" required></label></div><div class="fl-actions"><button id="fl-line-save">Adicionar parental</button><button type="button" id="fl-line-cancel" class="secondary" hidden>Cancelar edição</button></div></form>
 <p class="small" id="fl-plant-warning"></p></div>
 <div class="fl-block fl-editor"><h3>Registrar contagem</h3><form id="fl-count-form"><div class="fields"><label>Parental<select id="fl-parent" required></select></label><label>Data da vistoria<input id="fl-date" type="date" required></label><label id="fl-pol-label">Plantas liberando pólen (0–100)<input id="fl-pollen" type="number" min="0" max="100" step="1" required></label><label id="fl-point-label" hidden>Estigmas apontando (0–100)<input id="fl-point" type="number" min="0" max="100" step="1" value="0"></label><label id="fl-recep-label" hidden>Estigmas receptivos (0–100)<input id="fl-recep" type="number" min="0" max="100" step="1" value="0"></label></div><p class="small">Para fêmeas, registre grupos mutuamente exclusivos; apontando + receptivos não pode superar 100.</p><div class="fl-actions"><button id="fl-count-save">Salvar contagem</button><button id="fl-count-cancel" class="secondary" type="button" hidden>Cancelar edição</button></div></form></div>
-<div class="fl-block"><h3>Análise de sincronia</h3><div class="fields fl-editor"><label>Fêmea de referência<select id="fl-ref"></select></label><label>Eixo horizontal<select id="fl-mode"><option value="field">Dias após o plantio da fêmea</option><option value="cycle">Dias após o plantio de cada parental</option></select></label></div>
-<div id="fl-results" class="resultgrid"></div><div class="fl-legend" id="fl-legend"></div><canvas id="fl-chart" class="fl-chart" role="img" aria-label="Curvas de florescimento por linha parental"></canvas><p class="small">X = pico observado; triângulo = data média ponderada. As linhas conectam as datas avaliadas. Nenhum lançamento ausente é convertido automaticamente em zero.</p>
+<div class="fl-block"><h3>Análise de sincronia</h3><div class="fields fl-editor"><label>Fêmea de referência<select id="fl-ref"></select></label><label>Eixo horizontal<select id="fl-mode"><option value="field">Dias após o plantio da fêmea</option><option value="cycle">Dias após o plantio de cada parental</option><option value="date">Data do calendário</option></select></label></div>
+<div id="fl-results" class="resultgrid"></div><div class="fl-summary-text" id="fl-summary-text" hidden></div><div class="fl-chart-toolbar fl-editor"><span>Curvas do gráfico</span><button id="fl-all-series" class="secondary" type="button">Mostrar todas</button><button id="fl-no-series" class="secondary" type="button">Ocultar todas</button></div><div class="fl-legend" id="fl-legend"></div><canvas id="fl-chart" class="fl-chart" role="img" aria-label="Curvas de florescimento por linha parental. Toque no gráfico para consultar os valores observados."></canvas><div id="fl-point-info" role="status">Toque em um ponto do gráfico para consultar data, percentual e repetições.</div><p class="small">X = pico observado; triângulo = data média ponderada. As linhas conectam as datas avaliadas. Nenhum lançamento ausente é convertido automaticamente em zero.</p>
 <div class="wide"><table class="fl-table"><thead><tr><th>Parental / indicador</th><th>Plantio</th><th>Split de plantio</th><th>1ª flor</th><th>DA Plantio</th><th>Pico</th><th>Data média</th><th>DA Plantio média</th><th>Curva</th></tr></thead><tbody id="fl-summary"></tbody></table></div>
-<p class="small">Data média = soma de (dia × percentual diário de plantas em flor) ÷ soma dos percentuais diários, com interpolação linear entre as datas observadas para ponderar corretamente intervalos irregulares. Split floral = data média do estigma − data média do pólen médio dos machos; positivo indica fêmea posterior. Até 2 dias de diferença absoluta: boa sincronia; até 4: atenção; acima de 4: fora de sincronia. A classificação utiliza o split arredondado e só aparece quando todas as curvas selecionadas têm registro inicial de zero anterior ao pico e registro posterior abaixo de metade do pico. A cobertura é estimada sobre a curva de estigma interpolada dia a dia, nos dias com pólen médio ≥ 10%; intervalos fora dos registros são desconhecidos, exceto quando o extremo registrado é zero. Não é medição direta de fecundação.</p></div>
+<p class="small">Data média = soma de (dia × percentual diário de plantas em flor) ÷ soma dos percentuais diários, com interpolação linear entre as datas observadas para ponderar corretamente intervalos irregulares. Split floral = data média do estigma − data média do pólen médio dos machos; positivo indica fêmea posterior. Até 2 dias de diferença absoluta: boa sincronia; até 4: atenção; acima de 4: fora de sincronia. O split é apresentado em incrementos de 0,5 dia e a classe utiliza esse valor. Só classifica curvas com pelo menos três datas distintas e observações antes e depois do pico abaixo de metade do valor máximo. A primeira flor representa a primeira observação positiva, não necessariamente o início biológico exato. A cobertura é estimada sobre a curva de estigma interpolada dia a dia, nos dias com pólen médio ≥ 10%; intervalos fora dos registros são desconhecidos, exceto quando o extremo registrado é zero. Não é medição direta de fecundação.</p></div>
 <details class="fl-block" open><summary>Contagens registradas</summary><div class="wide"><table class="fl-table"><thead><tr><th>Parental</th><th>Data</th><th>Pólen</th><th>Est. apontando</th><th>Est. receptivo</th><th>Técnico</th><th>Ações</th></tr></thead><tbody id="fl-counts"></tbody></table></div></details>
 <details class="fl-block"><summary>Histórico de alterações</summary><ul id="fl-audit" class="fl-audit"></ul></details>
 </div></div>
@@ -1414,23 +1441,23 @@ filter();
 </script><script>
 (()=>{
 'use strict';
-const $=id=>document.getElementById(id),root=$('fl-app'),dayMs=86400000,day=s=>Math.round(Date.parse(s+'T00:00:00Z')/dayMs),iso=d=>new Date(Math.round(d)*dayMs).toISOString().slice(0,10),date=d=>d==null?'—':iso(d).slice(5).split('-').reverse().join('/'),num=n=>n==null?'—':n.toLocaleString('pt-BR',{maximumFractionDigits:1}),signed=n=>n==null?'—':(n>0?'+':'')+n+' d',avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const $=id=>document.getElementById(id),root=$('fl-app'),dayMs=86400000,day=s=>Math.round(Date.parse(s+'T00:00:00Z')/dayMs),iso=d=>new Date(Math.round(d)*dayMs).toISOString().slice(0,10),date=d=>d==null?'—':iso(d).slice(5).split('-').reverse().join('/'),num=n=>n==null?'—':n.toLocaleString('pt-BR',{maximumFractionDigits:1}),signed=n=>n==null?'—':(n>0?'+':'')+num(n)+' d',avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
 function dailyCurve(counts,line,kind){
  const by=new Map();
  for(const c of counts.filter(c=>c.lineId===line.id)){const d=day(c.date),v=line.role==='M'?c.pollen:kind==='receptive'?c.receptive:c.pointing+c.receptive;if(!by.has(d))by.set(d,[]);by.get(d).push(v)}
- return [...by].map(([d,a])=>({d,y:avg(a)})).sort((a,b)=>a.d-b.d);
+ return [...by].map(([d,a])=>({d,y:avg(a),n:a.length})).sort((a,b)=>a.d-b.d);
 }
 function curveStats(a){
  if(!a.length)return {first:null,peak:null,mean:null,complete:false};
  const first=a.find(p=>p.y>0)??null;
  if(!first)return {first:null,peak:null,mean:null,complete:false};
  const peak=a.reduce((x,y)=>y.y>x.y?y:x);let total=0,weighted=0;for(let d=a[0].d;d<=a.at(-1).d;d++){const y=interpolate(a,d);total+=y;weighted+=d*y}const mean=weighted/total;
- const complete=a[0].y===0&&a[0].d<first.d&&a.at(-1).d>peak.d&&a.at(-1).y<peak.y/2;
+ const complete=a.length>=3&&a[0].d<peak.d&&a[0].y<peak.y/2&&a.at(-1).d>peak.d&&a.at(-1).y<peak.y/2;
  return {first:first.d,peak,mean,complete};
 }
 function aggregate(curves){
  const days=[...new Set(curves.flatMap(c=>c.map(p=>p.d)))].sort((a,b)=>a-b);
- return days.map(d=>({d,y:avg(curves.flatMap(c=>c.filter(p=>p.d===d).map(p=>p.y)))}));
+ return days.map(d=>{const observed=curves.flatMap(c=>c.filter(p=>p.d===d));return {d,y:avg(observed.map(p=>p.y)),n:observed.length}});
 }
 function interpolate(a,d,zeroBeyond=false){
  if(!a.length)return null;
@@ -1452,7 +1479,7 @@ function coverage(female,males,complete){
 const key='agroplan_flowering_v1';let trials=[],selected='',editLine=null,editCount=null,storageOK=true;
 try{const raw=localStorage.getItem(key);if(raw){trials=JSON.parse(raw);if(!Array.isArray(trials))throw Error('Formato inválido.')}}catch(e){storageOK=false;$('fl-status').textContent='Não foi possível ler os ensaios locais. Os dados existentes não serão sobrescritos.'}
 const id=()=>crypto.randomUUID(),current=()=>trials.find(t=>t.id===selected),who=()=>$('fl-user').value.trim(),label=(l,t)=>l.role==='F'?'Fêmea '+(t.lines.filter(q=>q.role==='F').indexOf(l)+1)+' · '+l.gen:'Macho '+(t.lines.filter(q=>q.role==='M').indexOf(l)+1)+' · '+l.gen;
-const msg=s=>$('fl-status').textContent=s;
+const msg=s=>{$('fl-status').textContent=s;$('fl-status').dataset.closed=String(!!current()?.closed)};
 function persist(){if(!storageOK)throw Error('Armazenamento indisponível.');localStorage.setItem(key,JSON.stringify(trials))}
 function mutate(fn){const previous=JSON.stringify(trials);try{fn();persist();render();return true}catch(e){trials=JSON.parse(previous);render();msg('Não foi possível salvar: '+e.message);return false}}
 function audit(t,action,oldVal,newVal){t.audit.unshift({at:new Date().toISOString(),by:who(),action,old:oldVal,new:newVal})}
@@ -1473,7 +1500,7 @@ function render(){
  const ref=$('fl-ref').value,parent=$('fl-parent').value;
  options($('fl-ref'),t.lines.filter(l=>l.role==='F').map(l=>[l.id,label(l,t)]),ref);
  options($('fl-parent'),t.lines.map(l=>[l.id,label(l,t)]),parent);
- $('fl-close').textContent=t.closed?'Reabrir ensaio':'Finalizar ensaio';
+ $('fl-close').textContent=t.closed?'Reabrir ensaio':'Finalizar ensaio';$('fl-rename').disabled=t.closed;
  for(const f of [$('fl-line-form'),$('fl-count-form')])for(const n of f.querySelectorAll('input,select,button'))n.disabled=t.closed||(!t.lines.length&&f.id==='fl-count-form');
  toggleCount();msg(context(t));
  const lines=$('fl-lines');lines.replaceChildren();
@@ -1493,6 +1520,7 @@ $('fl-new-box').open=!trials.length;
 $('fl-new').onsubmit=e=>{e.preventDefault();action(()=>{if(!who())throw Error('Identifique o técnico responsável.');const name=$('fl-name').value.trim(),field=$('fl-field').value.trim();if(!name||!field)throw Error('Identifique o ensaio e o campo.');const t={id:id(),name,field,author:who(),closed:false,closedBy:'',lines:[],counts:[],audit:[]};audit(t,'Criação','—','Aberto');if(mutate(()=>{trials.push(t);selected=t.id})){e.target.reset();$('fl-new-box').open=false;clearLine();clearCount()}})};
 $('fl-trial').onchange=()=>{selected=$('fl-trial').value;clearLine();clearCount();render()};
 $('fl-close').onclick=()=>action(()=>{const t=must(false);if(t.closed&&![t.author,t.closedBy].includes(who()))throw Error('Informe o mesmo operador que criou ou fechou o ensaio para reabrir. Esta é uma verificação local do nome, não autenticação.');const next=!t.closed;if(!confirm(next?'Finalizar este ensaio? Novas contagens ficarão bloqueadas até reabertura.':'Reabrir este ensaio para correções?'))return;mutate(()=>{audit(t,'Situação',t.closed?'Finalizado':'Aberto',next?'Finalizado':'Reaberto');t.closed=next;if(next)t.closedBy=who();clearLine();clearCount()})});
+$('fl-rename').onclick=()=>action(()=>{const t=must(),name=prompt('Novo nome ou código do ensaio:',t.name)?.trim();if(!name||name===t.name)return;if(name.length>100)throw Error('Use até 100 caracteres.');mutate(()=>{audit(t,'Renomear ensaio',t.name,name);t.name=name})});
 $('fl-line-form').onsubmit=e=>{e.preventDefault();action(()=>{
  const t=must(),role=$('fl-role').value,gen=$('fl-gen').value.trim(),plant=$('fl-plant').value,old=t.lines.find(l=>l.id===editLine);
  if(!gen||!plant||!Number.isFinite(day(plant)))throw Error('Informe genótipo e plantio.');
@@ -1513,46 +1541,56 @@ $('fl-count-form').onsubmit=e=>{e.preventDefault();action(()=>{
  if(mutate(()=>{if(old)t.counts[t.counts.indexOf(old)]=next;else t.counts.push(next);audit(t,old?'Correção de contagem':'Lançamento de contagem',old?describe(old):'—',describe(next))})){clearCount();render();msg('Contagem salva · '+context(t))}
 })};
 $('fl-count-cancel').onclick=clearCount;
-const palette=['#5dc9fe','#ffca72','#c7a0ff','#ff9697','#82e6c4','#e9afd0'];
+const palette=['#69b8ed','#ffae70','#b5a1ed','#ef899d','#7bd6c7','#e9afd0'];const hiddenSeries=new Set();let chartState=null;
 function stat(label,value){const d=document.createElement('div');d.className='stat';const s=document.createElement('span'),b=document.createElement('strong');s.textContent=label;b.textContent=value;d.append(s,b);$('fl-results').append(d)}
 function analyze(){
  const t=current();if(!t)return;
- const female=t.lines.find(l=>l.id===$('fl-ref').value),males=t.lines.filter(l=>l.role==='M'),body=$('fl-summary');body.replaceChildren();$('fl-results').replaceChildren();$('fl-legend').replaceChildren();
+ const female=t.lines.find(l=>l.id===$('fl-ref').value),males=t.lines.filter(l=>l.role==='M'),body=$('fl-summary');body.replaceChildren();$('fl-results').replaceChildren();$('fl-legend').replaceChildren();$('fl-summary-text').replaceChildren();$('fl-summary-text').hidden=true;
  $('fl-plant-warning').textContent=female&&males.some(l=>l.plant===female.plant)?'Há macho(s) com plantio no mesmo dia da fêmea de referência; confirme as datas.':'';
  if(!female||!males.length){stat('Sincronia','Cadastre fêmea e macho');drawChart([],null,'field');return}
- const f=dailyCurve(t.counts,female),receptive=dailyCurve(t.counts,female,'receptive'),maleCurves=males.map(l=>dailyCurve(t.counts,l)),m=aggregate(maleCurves),fs=curveStats(f),ms=curveStats(m),allComplete=fs.complete&&maleCurves.every(c=>curveStats(c).complete),split=fs.mean!==null&&ms.mean!==null?Math.sign(fs.mean-ms.mean)*Math.round(Math.abs(fs.mean-ms.mean)):null,cov=coverage(f,maleCurves,allComplete);
+ const f=dailyCurve(t.counts,female),receptive=dailyCurve(t.counts,female,'receptive'),maleCurves=males.map(l=>dailyCurve(t.counts,l)),m=aggregate(maleCurves),fs=curveStats(f),ms=curveStats(m),allComplete=fs.complete&&maleCurves.every(c=>curveStats(c).complete),split=fs.mean!==null&&ms.mean!==null?Math.sign(fs.mean-ms.mean)*Math.round(Math.abs(fs.mean-ms.mean)*2)/2:null,cov=coverage(f,maleCurves,allComplete);
  const cls=split===null?'Sem contagens':!allComplete?'Curvas incompletas':Math.abs(split)<=2?'Boa sincronia':Math.abs(split)<=4?'Atenção':'Fora de sincronia';
  stat('Split floral · estigma − pólen',signed(split));stat('Classificação',cls);stat('Cobertura de pólen estimada',cov===null?'—':Math.round(cov)+'%');stat('Data média estigma / pólen',date(fs.mean)+' / '+date(ms.mean));
+ const summary=$('fl-summary-text'),firstMale=males.map((l,i)=>({l,stats:curveStats(maleCurves[i])})).filter(x=>x.stats.first!==null).sort((a,b)=>a.stats.first-b.stats.first)[0];
+ for(const text of [label(female,t)+': primeiro estigma '+date(fs.first)+(fs.first===null?'':' · '+(fs.first-day(female.plant))+' DAP')+' · pico '+(fs.peak?date(fs.peak.d)+' ('+num(fs.peak.y)+'%)':'—'), 'Machos: primeiro pólen '+(firstMale?date(firstMale.stats.first)+' · '+(firstMale.stats.first-day(firstMale.l.plant))+' DAP ('+label(firstMale.l,t)+')':'—')+' · pico médio '+(ms.peak?date(ms.peak.d)+' ('+num(ms.peak.y)+'%)':'—'),split===null?'Aguardando contagens de ambos os parentais.':split>0?'Fêmea depois dos machos.':split<0?'Fêmea antes dos machos.':'Centros das curvas coincidentes.']){const p=document.createElement('p');p.textContent=text;summary.append(p)}summary.hidden=false;
  const base=day(female.plant);
  for(const [l,c] of [[female,f],...males.map((l,i)=>[l,maleCurves[i]])]){
   const st=curveStats(c),p=day(l.plant);
   row(body,[label(l,t),date(p),signed(p-base),date(st.first),st.first===null?'—':(st.first-p)+' d',st.peak?date(st.peak.d)+' ('+num(st.peak.y)+'%)':'—',date(st.mean),st.mean===null?'—':Math.round(st.mean-p)+' d',st.complete?'Completa':'Incompleta']);
  }
  row(body,['Machos · média diária','—','—',date(ms.first),'—',ms.peak?date(ms.peak.d)+' ('+num(ms.peak.y)+'%)':'—',date(ms.mean),'—',maleCurves.every(c=>curveStats(c).complete)?'Completas':'Incompletas']);
- const mode=$('fl-mode').value,offset=mode==='field'?base:day(female.plant);
- const toDisplay=(c,b)=>c.map(p=>({d:p.d-b,y:p.y}));
+ const mode=$('fl-mode').value,offset=mode==='date'?0:base;
+ const toDisplay=(c,b)=>c.map(p=>({...p,d:p.d-b}));
  const series=[
- {name:label(female,t)+' · estigma',color:'#a8dfa2',data:toDisplay(f,offset),markers:true},
- {name:label(female,t)+' · só receptivo',color:'#d6f4a2',data:toDisplay(receptive,offset),dash:true},
- ...males.map((l,i)=>({name:label(l,t)+' · pólen',color:palette[i%palette.length],data:toDisplay(maleCurves[i],mode==='field'?base:day(l.plant)),markers:true})),
- {name:'Machos · média diária',color:'#f4f4f4',data:mode==='field'?toDisplay(m,base):aggregate(males.map((l,i)=>toDisplay(maleCurves[i],day(l.plant)))),dash:true,markers:true}
+ {key:female.id+'/estigma',name:label(female,t)+' · estigma',color:'#a8dfa2',data:toDisplay(f,offset),markers:true},
+ {key:female.id+'/receptivo',name:label(female,t)+' · só receptivo',color:'#d6f4a2',data:toDisplay(receptive,offset),dash:true},
+ ...males.map((l,i)=>({key:l.id,name:label(l,t)+' · pólen',color:palette[i%palette.length],data:toDisplay(maleCurves[i],mode==='date'?0:mode==='field'?base:day(l.plant)),markers:true})),
+ {key:t.id+'/media',name:'Machos · média diária',color:'#f4f4f4',data:mode==='cycle'?aggregate(males.map((l,i)=>toDisplay(maleCurves[i],day(l.plant)))):toDisplay(m,mode==='date'?0:base),dash:true,markers:true}
  ];
- for(const s of series){const item=document.createElement('span'),sw=document.createElement('i');sw.style.color=s.color;if(s.dash)sw.style.borderTopStyle='dashed';item.append(sw,document.createTextNode(s.name));$('fl-legend').append(item)}
- drawChart(series,base,mode);
+ for(const s of series){const item=document.createElement('label'),check=document.createElement('input'),sw=document.createElement('i');check.type='checkbox';check.checked=!hiddenSeries.has(s.key);check.onchange=()=>{if(check.checked)hiddenSeries.delete(s.key);else hiddenSeries.add(s.key);drawChart(series.filter(q=>!hiddenSeries.has(q.key)),base,mode)};sw.style.color=s.color;if(s.dash)sw.style.borderTopStyle='dashed';item.append(check,sw,document.createTextNode(s.name));$('fl-legend').append(item)}
+ $('fl-all-series').onclick=()=>{series.forEach(q=>hiddenSeries.delete(q.key));analyze()};$('fl-no-series').onclick=()=>{series.forEach(q=>hiddenSeries.add(q.key));analyze()};
+ drawChart(series.filter(q=>!hiddenSeries.has(q.key)),base,mode);
 }
 function drawChart(series,base,mode){
- const canvas=$('fl-chart');if(canvas.offsetWidth===0)return;
+ const canvas=$('fl-chart');chartState=null;$('fl-point-info').textContent='Toque em um ponto do gráfico para consultar os valores observados.';if(canvas.offsetWidth===0)return;
  const w=canvas.clientWidth,h=canvas.clientHeight||320,dpr=window.devicePixelRatio||1;canvas.width=w*dpr;canvas.height=h*dpr;const cx=canvas.getContext('2d');cx.scale(dpr,dpr);cx.fillStyle='#181e1e';cx.fillRect(0,0,w,h);
  const pts=series.flatMap(s=>s.data);cx.font='12px system-ui';cx.fillStyle='#c6d2ca';
- if(!pts.length){cx.fillText('Sem contagens para exibir.',15,25);return}
+ if(!pts.length){cx.fillText('Sem contagens ou curvas selecionadas.',15,25);return}
  const min=Math.min(...pts.map(p=>p.d)),max=Math.max(min+1,...pts.map(p=>p.d)),left=40,right=w-16,top=14,bottom=h-42,X=d=>left+(d-min)/(max-min)*(right-left),Y=v=>bottom-v/100*(bottom-top);
  cx.lineWidth=1;cx.setLineDash([]);cx.textAlign='right';for(let y=0;y<=100;y+=25){cx.strokeStyle='#45534d';cx.beginPath();cx.moveTo(left,Y(y));cx.lineTo(right,Y(y));cx.stroke();cx.fillText(y+'%',left-4,Y(y)+4)}
- cx.textAlign='center';const step=Math.max(1,Math.ceil((max-min)/Math.max(1,Math.floor((right-left)/58))));for(let d=min;d<=max;d+=step){cx.fillText(String(d),X(d),bottom+16);cx.strokeStyle='#45534d';cx.beginPath();cx.moveTo(X(d),top);cx.lineTo(X(d),bottom);cx.stroke()}
- cx.fillText(mode==='field'?'Dias após o plantio da fêmea':'Dias após o plantio de cada linha',w/2,h-6);
+ cx.textAlign='center';const step=Math.max(1,Math.ceil((max-min)/Math.max(1,Math.floor((right-left)/58))));for(let d=min;d<=max;d+=step){cx.fillText(mode==='date'?date(d):String(d),X(d),bottom+16);cx.strokeStyle='#45534d';cx.beginPath();cx.moveTo(X(d),top);cx.lineTo(X(d),bottom);cx.stroke()}
+ cx.fillText(mode==='date'?'Data de avaliação':mode==='field'?'Dias após o plantio da fêmea':'Dias após o plantio de cada linha',w/2,h-6);
+ chartState={series,base,mode,min,max,left,right,w};
  for(const s of series){if(!s.data.length)continue;cx.strokeStyle=s.color;cx.fillStyle=s.color;cx.lineWidth=2;cx.setLineDash(s.dash?[6,4]:[]);cx.beginPath();s.data.forEach((p,i)=>{if(i)cx.lineTo(X(p.d),Y(p.y));else cx.moveTo(X(p.d),Y(p.y))});cx.stroke();cx.setLineDash([]);for(const p of s.data){cx.beginPath();cx.arc(X(p.d),Y(p.y),2.5,0,2*Math.PI);cx.fill()}
   if(s.markers){const q=curveStats(s.data);if(q.peak){const x=X(q.peak.d),y=Y(q.peak.y);cx.beginPath();cx.moveTo(x-5,y-5);cx.lineTo(x+5,y+5);cx.moveTo(x+5,y-5);cx.lineTo(x-5,y+5);cx.stroke();const mx=X(q.mean),my=Y(interpolate(s.data,q.mean)??0);cx.beginPath();cx.moveTo(mx,my-6);cx.lineTo(mx-5,my+4);cx.lineTo(mx+5,my+4);cx.closePath();cx.fill()}}
  }
 }
+$('fl-chart').addEventListener('pointerdown',e=>{
+ const st=chartState;if(!st)return;const r=$('fl-chart').getBoundingClientRect(),x=(e.clientX-r.left)*st.w/r.width,target=st.min+(x-st.left)/(st.right-st.left)*(st.max-st.min);const days=[...new Set(st.series.flatMap(s=>s.data.map(p=>p.d)))];const near=days.reduce((a,b)=>Math.abs(a-target)<=Math.abs(b-target)?a:b);
+ const prefix=st.mode==='date'?date(near):st.mode==='field'?date(st.base+near)+' · '+near+' DAP da fêmea':near+' DAP de cada linha';
+ const values=st.series.flatMap(s=>s.data.filter(p=>p.d===near).map(p=>s.name+': '+num(p.y)+'% · '+p.n+(s.key.endsWith('/media')?' parental(is)':' contagem(ns)')));
+ $('fl-point-info').textContent=prefix+' | '+values.join(' | ');
+});
 $('fl-ref').onchange=$('fl-mode').onchange=analyze;
 window.addEventListener('agroplan:pagina',()=>{if(!$('flores').hidden)analyze()});
 window.addEventListener('resize',()=>{if(!$('flores').hidden)analyze()});
