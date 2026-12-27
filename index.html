@@ -2055,7 +2055,8 @@ function scenario(f,m){
 const femOK=f=>f.tN>=2&&f.tN===f.n&&f.no===f.n&&f.sN>=2&&!canon(f.g).startsWith('macho ');
 const maleOK=m=>m.iN>=2&&m.iN===m.n&&m.high===m.n&&m.pN>=2&&m.peakP!=null&&m.peakP>=50&&!canon(m.g).startsWith('femea ');
 function pairs(stats){
- return stats.filter(femOK).flatMap(f=>stats.filter(maleOK).map(m=>scenario(f,m)).filter(Boolean)).sort((a,b)=>b.m.peakP-a.m.peakP||Number(a.shorter)-Number(b.shorter)||Math.abs(a.split)-Math.abs(b.split)||(b.f.peakR??-1)-(a.f.peakR??-1)).slice(0,12);
+ const all=stats.filter(femOK).flatMap(f=>stats.filter(maleOK).map(m=>scenario(f,m)).filter(Boolean)).sort((a,b)=>Number(a.f.gs>0||a.m.gs>0)-Number(b.f.gs>0||b.m.gs>0)||b.m.peakP-a.m.peakP||Number(a.shorter)-Number(b.shorter)||Math.abs(a.split)-Math.abs(b.split)||(b.f.peakR??-1)-(a.f.peakR??-1));
+ const perMale=new Map();return all.filter(x=>{const n=perMale.get(x.m.g)||0;if(n>=4)return false;perMale.set(x.m.g,n+1);return true}).slice(0,12);
 }
 let observations=[],groups=[],filtered=[],pg=0,savedSc=[];
 function opt(sel,choices,wanted){sel.replaceChildren();for(const [v,l] of choices){const o=elem('option',l);o.value=v;sel.append(o)}if(choices.some(x=>x[0]===wanted))sel.value=wanted}
@@ -2077,7 +2078,7 @@ function renderPairs(){
  const root=$('si-pairs');root.replaceChildren();const cand=pairs(groups);
  if(!cand.length){root.append(elem('p','Ainda não há dados de perfilhos, intensidade e contagens suficientes para propor pares neste ensaio. A simulação manual de P50/S50 continua disponível.'));return}
  for(const x of cand){
-  const row=document.createElement('div');row.className='si-pair';const info=document.createElement('div');info.append(elem('strong',x.f.g+' ♀ × '+x.m.g+' ♂'),elem('p','Split '+signed(x.split)+' d · pico pólen '+fmt(x.m.peakP)+'% · pico estigma receptivo '+fmt(x.f.peakR)+'%'+(x.shorter?' · macho mais baixo: conferir':'')+(x.m.gs>0?' · greensnap observado no macho: '+fmt(x.m.gs)+'%':'')));
+  const row=document.createElement('div');row.className='si-pair';const info=document.createElement('div');info.append(elem('strong',x.f.g+' ♀ × '+x.m.g+' ♂'),elem('p','Split '+signed(x.split)+' d · pico pólen '+fmt(x.m.peakP)+'% · pico estigma receptivo '+fmt(x.f.peakR)+'%'+(x.shorter?' · macho mais baixo: conferir':'')+(x.f.gs>0?' · greensnap observado na fêmea: '+fmt(x.f.gs)+'%':'')+(x.m.gs>0?' · greensnap observado no macho: '+fmt(x.m.gs)+'%':'')));
   const b=elem('button','Simular');b.type='button';b.className='secondary';b.onclick=()=>{$('si-f').value=x.f.g;$('si-m1').value=x.m.g;$('si-m2').value='';renderScenario();$('si-f').scrollIntoView({behavior:'smooth',block:'center'})};row.append(info,b);root.append(row);
  }
 }
@@ -2097,6 +2098,8 @@ function renderScenario(){
   if(plant!=null)line(card,'Plantio fêmea: '+showDate(plant)+' · plantio macho: '+showDate(plant+shift)+' · 50% estigmas previsto: '+showDate(plant+f.s)+' · 50% pólen previsto: '+showDate(plant+shift+m.p)+'. Datas arredondadas.');
   line(card,'Perfilhos: '+f.no+'/'+f.tN+' parcelas sem perfilhos; pólen alto: '+m.high+'/'+m.iN+' parcelas. Pico pólen médio '+fmt(m.peakP)+'%; estigma receptivo médio '+fmt(f.peakR)+'%.');
   if(x.shorter)line(card,'Atenção: altura registrada do macho ('+fmt(m.h)+' cm) inferior à fêmea ('+fmt(f.h)+' cm). Validar posicionamento e dispersão de pólen.','si-warning');
+  if(x.f.gs>0||x.m.gs>0)line(card,'Greensnap registrado: fêmea '+(x.f.gs>=0?fmt(x.f.gs)+'%':'sem dado')+'; macho '+(x.m.gs>=0?fmt(x.m.gs)+'%':'sem dado')+'. Máximo observado, não média de todas as parcelas.','si-warning');
+  if(Math.abs(x.split)>15)line(card,'Diferença de ciclo muito ampla: conferir data e consistência dos registros antes de usar a simulação.','si-warning');
   if(x.weak)line(card,'Evidência limitada: menos de duas avaliações válidas em um parental.','si-warning');
   line(card,'Estimativa exploratória de um ambiente, não recomendação definitiva. Confirmar grupo heterótico, repetição em outra época e resultado do testcross.','si-warning');savedSc.push({x,shift,plant});
  }
