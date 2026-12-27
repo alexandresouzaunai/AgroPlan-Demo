@@ -13,9 +13,11 @@ body .panel,#trial-app .stats div{background:var(--surface);color:var(--ink);bor
 .ap-quick textarea{width:100%;min-width:0;padding:10px;border:1px solid #bbcfbf;border-radius:9px;font:inherit;resize:vertical;background:#fff;color:#152f21}.ap-quick .fields{margin-bottom:12px}.ap-quick [role=group]{margin:12px 0 18px}.ap-quick [role=group] button{flex:1}.ap-quick [aria-pressed=true]{outline:2px solid #7ccea1;outline-offset:2px}.ap-keep{display:flex;align-items:center;gap:8px;margin:12px 0}.ap-keep input{width:20px;height:20px;flex:none}.ap-record{padding:10px 12px;margin:8px 0;border:1px solid #d6e4d8;border-radius:10px;overflow-wrap:anywhere}.ap-record summary{cursor:pointer;font-weight:650}.ap-record p{white-space:pre-wrap;margin:7px 0}.ap-record .small{font-weight:500}#backup hr{border:0;border-top:1px solid #a5bdb1;margin:22px 0}#ap-backup-status{white-space:pre-line;overflow-wrap:anywhere}#ap-backup-import:disabled{opacity:.55}@media(max-width:600px){.ap-quick input,.ap-quick select,.ap-quick textarea{font-size:16px}.ap-quick .fields{gap:10px}.ap-quick button,#backup button{min-height:44px}.ap-quick [role=group]{display:flex}.ap-record{padding:12px}}
 </style><style>
 .arc-shortcut{display:inline-block;padding:9px 12px;border:1px solid #609b72;border-radius:8px;text-decoration:none;font-weight:650;color:inherit}.ap-archive input,.ap-archive select{min-width:0}.arc-table{max-height:62vh;overflow:auto;border:1px solid #53655a;border-radius:8px;margin:12px 0}.arc-table table{min-width:max-content;border-collapse:collapse;font-size:.86rem}.arc-table th,.arc-table td{max-width:340px;white-space:pre-wrap;overflow-wrap:anywhere;padding:8px 12px;text-align:left}.arc-table th{position:sticky;top:0;background:#203f32;color:#fff;z-index:1}.arc-pager{align-items:center;justify-content:center}.arc-legend{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.arc-legend label{display:flex;align-items:center;gap:6px;padding:7px;border:1px solid #647b6a;border-radius:9px;color:inherit;font-weight:600;font-size:.8rem}.arc-legend input{width:18px;height:18px;margin:0}.arc-plot{background:#171e1b;border-radius:8px;overflow:hidden}.arc-plot svg{width:100%;display:block;height:auto}.arc-tooltip{padding:12px;background:#203f32;color:#f0f7f1;border-radius:9px;margin:10px 0;overflow-wrap:anywhere}.arc-tooltip p{margin:5px 0;font-size:.85rem}.arc-tooltip h4{margin:0 0 8px}.arc-plot [tabindex]{cursor:pointer}.arc-plot [tabindex]:focus{outline:2px solid #fff}@media(max-width:680px){.ap-archive input,.ap-archive select{font-size:16px}.arc-legend{display:grid;grid-template-columns:1fr 1fr}.arc-legend label{overflow-wrap:anywhere}.arc-table th,.arc-table td{padding:8px;max-width:200px}.arc-pager button{min-height:44px}.arc-tooltip p{font-size:.8rem}}@media print{#arquivo .ap-archive:first-child,#arquivo .actions,#arquivo .fields,#arquivo .arc-legend,#arquivo #arc-date{display:none!important}#arquivo .arc-table{max-height:none;overflow:visible}#arquivo .arc-table table{min-width:0;width:100%}#arquivo .arc-table th,#arquivo .arc-table td{font-size:8pt;max-width:none;padding:3px}}
+</style><style>
+.si-panel p{overflow-wrap:anywhere}.si-card{border:1px solid #627969;border-radius:12px;padding:12px;margin:9px 0;background:#263c30;color:#edf8ee}.si-card strong{font-size:1rem;color:#d5f7dc}.si-card p{margin:7px 0;font-size:.86rem}.si-tag{display:inline-block;padding:4px 8px;border-radius:9px;background:#3e6950;color:#fff;font-size:.79rem}.si-warning{color:#ffdd8e}.si-pair{display:flex;align-items:center;gap:10px;justify-content:space-between;border:1px solid #b9ccbf;border-radius:9px;padding:10px;margin:7px 0}.si-pair button{flex:none;font-size:.85rem;padding:8px}.si-pair p{margin:5px 0;font-size:.85rem}.si-panel .arc-table td button{padding:5px;font-size:.8rem;margin:2px}.si-panel .arc-table td{max-width:190px}.si-panel input,.si-panel select{min-width:0}@media(max-width:680px){.si-panel input,.si-panel select{font-size:16px}.si-pair{align-items:flex-start;flex-direction:column}.si-pair button{min-height:42px;width:100%}.si-card{padding:10px}}@media print{#splitai .actions,#splitai input,#splitai select,#si-table button,#si-pairs button{display:none!important}#splitai .si-card{background:#fff;color:#222;border:1px solid #888}#splitai .si-card strong{color:#222}#splitai .si-warning{color:#555}}
 </style></head><body>
 <header><div class="mast"><a class="brand" data-page href="?"><i class="brandmark" aria-hidden="true"></i>AgroPlan</a><a class="home-link" id="to-home" data-page href="?">Todos os módulos</a></div></header>
-<main><aside hidden id="book-bar"><span id="book-state" role="status"></span> <button class="secondary" id="book-sync">Sincronizar</button> <button class="secondary" id="book-backup">Exportar pendências</button></aside><aside class="context">Modo neste aparelho · <a href="https://agroplan-equipe-unai.beneficialterrapin.chatgpt.site">Entrar na área da equipe</a></aside><div class="pagehead"><h1 tabindex="-1" id="page-title">Módulos de campo</h1></div><section id="inicio" class="homegroups" aria-label="Módulos do AgroPlan"><div class="module-group"><h2>Preparo da safra</h2><a data-page class="module-card" href="?modulo=ferramentas"><strong>Ferramentas do Agrônomo</strong><span>Calculadoras de semeadura, fertilidade, irrigação, operações e colheita.</span></a><a data-page class="module-card featured" href="?modulo=planejamento"><strong>Planejamento</strong><span>Calcule população, sementes por metro e sacos para o plantio.</span></a><a data-page class="module-card " href="?modulo=linhagens"><strong>Linhagens</strong><span>Cadastre materiais e consulte germinação e vigor.</span></a><a data-page class="module-card " href="?modulo=calendario"><strong>Calendário</strong><span>Organize as atividades por data e pivô.</span></a></div><div class="module-group"><h2>Avaliações de campo</h2><a data-page class="module-card " href="?modulo=qualidade-do-plantio"><strong>Qualidade do plantio</strong><span>Confira espaçamentos, CV, falhas e duplas.</span></a><a data-page class="module-card " href="?modulo=florescimento"><strong>Florescimento</strong><span>Registre a liberação de pólen e a receptividade dos estigmas.</span></a><a data-page class="module-card " href="?modulo=despendoamento"><strong>Despendoamento</strong><span>Registre ocorrências e agende reinspeções.</span></a></div><div class="module-group"><h2>Manejo e acompanhamento</h2><a data-page class="module-card featured" href="?modulo=registros"><strong>Registros e aplicações</strong><span>Registre monitoramentos, programe aplicações e acompanhe por pivô.</span></a><a data-page class="module-card featured" href="?modulo=historico-tecnico"><strong>Histórico técnico e planilhas</strong><span>Importe avaliações de florescimento, parcelas, croquis e despendoamento.</span></a><a data-page class="module-card" href="?modulo=backup"><strong>Backup e restauração</strong><span>Salve seus dados locais e recupere registros em outro aparelho.</span></a></div><div class="module-group"><h2>Pesquisa e acompanhamento</h2><a data-page class="module-card featured" href="?modulo=estimativa-de-producao"><strong>Estimativa de produção de sementes</strong><span>Conte plantas produtivas e grãos por espiga; compare sacos de sementes por hectare.</span></a><a data-page class="module-card " href="?modulo=pesquisa-de-producao"><strong>Pesquisa de produção</strong><span>Acompanhe ensaios, parcelas e desempenho das linhagens.</span></a><a data-page class="module-card " href="?modulo=painel-diario"><strong>Painel diário</strong><span>Consulte a última vistoria e as pendências de cada pivô.</span></a><a data-page class="module-card featured" href="?modulo=conhecimento"><strong>Conhecimento agronômico</strong><span>Consulte vetores, sintomas, monitoramento e manejo integrado do milho.</span></a><a data-page class="module-card " href="?modulo=relatorios"><strong>Relatórios</strong><span>Filtre, imprima ou exporte os registros de campo.</span></a></div></section><section id="registros" hidden>
+<main><aside hidden id="book-bar"><span id="book-state" role="status"></span> <button class="secondary" id="book-sync">Sincronizar</button> <button class="secondary" id="book-backup">Exportar pendências</button></aside><aside class="context">Modo neste aparelho · <a href="https://agroplan-equipe-unai.beneficialterrapin.chatgpt.site">Entrar na área da equipe</a></aside><div class="pagehead"><h1 tabindex="-1" id="page-title">Módulos de campo</h1></div><section id="inicio" class="homegroups" aria-label="Módulos do AgroPlan"><div class="module-group"><h2>Preparo da safra</h2><a data-page class="module-card" href="?modulo=ferramentas"><strong>Ferramentas do Agrônomo</strong><span>Calculadoras de semeadura, fertilidade, irrigação, operações e colheita.</span></a><a data-page class="module-card featured" href="?modulo=planejamento"><strong>Planejamento</strong><span>Calcule população, sementes por metro e sacos para o plantio.</span></a><a data-page class="module-card " href="?modulo=linhagens"><strong>Linhagens</strong><span>Cadastre materiais e consulte germinação e vigor.</span></a><a data-page class="module-card " href="?modulo=calendario"><strong>Calendário</strong><span>Organize as atividades por data e pivô.</span></a></div><div class="module-group"><h2>Avaliações de campo</h2><a data-page class="module-card " href="?modulo=qualidade-do-plantio"><strong>Qualidade do plantio</strong><span>Confira espaçamentos, CV, falhas e duplas.</span></a><a data-page class="module-card " href="?modulo=florescimento"><strong>Florescimento</strong><span>Registre a liberação de pólen e a receptividade dos estigmas.</span></a><a data-page class="module-card " href="?modulo=despendoamento"><strong>Despendoamento</strong><span>Registre ocorrências e agende reinspeções.</span></a></div><div class="module-group"><h2>Manejo e acompanhamento</h2><a data-page class="module-card featured" href="?modulo=registros"><strong>Registros e aplicações</strong><span>Registre monitoramentos, programe aplicações e acompanhe por pivô.</span></a><a data-page class="module-card featured" href="?modulo=historico-tecnico"><strong>Histórico técnico e planilhas</strong><span>Importe avaliações de florescimento, parcelas, croquis e despendoamento.</span></a><a data-page class="module-card" href="?modulo=backup"><strong>Backup e restauração</strong><span>Salve seus dados locais e recupere registros em outro aparelho.</span></a></div><div class="module-group"><h2>Pesquisa e acompanhamento</h2><a data-page class="module-card featured" href="?modulo=inteligencia-de-splits"><strong>Inteligência de splits e linhagens</strong><span>Compare parentais, caracteres agronômicos, P50/S50 e simule datas de plantio.</span></a><a data-page class="module-card featured" href="?modulo=estimativa-de-producao"><strong>Estimativa de produção de sementes</strong><span>Conte plantas produtivas e grãos por espiga; compare sacos de sementes por hectare.</span></a><a data-page class="module-card " href="?modulo=pesquisa-de-producao"><strong>Pesquisa de produção</strong><span>Acompanhe ensaios, parcelas e desempenho das linhagens.</span></a><a data-page class="module-card " href="?modulo=painel-diario"><strong>Painel diário</strong><span>Consulte a última vistoria e as pendências de cada pivô.</span></a><a data-page class="module-card featured" href="?modulo=conhecimento"><strong>Conhecimento agronômico</strong><span>Consulte vetores, sintomas, monitoramento e manejo integrado do milho.</span></a><a data-page class="module-card " href="?modulo=relatorios"><strong>Relatórios</strong><span>Filtre, imprima ou exporte os registros de campo.</span></a></div></section><section id="registros" hidden>
 <div class="panel ap-quick"><h2>Registro rápido de campo</h2><p class="small">Pivô, estádio e situação em poucos toques. Produtos e doses são registrados, não recomendados automaticamente.</p>
 <div class="actions" role="group" aria-label="Tipo de registro"><button type="button" id="ap-show-monitor" aria-pressed="true">Monitoramento</button><button type="button" id="ap-show-app" class="secondary" aria-pressed="false">Aplicação</button></div>
 <div id="ap-monitor"><form data-kind="monitoramento"><div class="fields">
@@ -30,6 +32,12 @@ body .panel,#trial-app .stats div{background:var(--surface);color:var(--ink);bor
 <label>Vazão (L/ha)<input name="Vazão (L/ha)" type="number" min="0.01" step="any" inputmode="decimal"></label><label>Próxima revisão (se definida)<input name="Próxima visita" type="date"></label></div>
 <label>Produtos e doses (conferir unidade)<textarea name="Produtos" rows="4" maxlength="4000" placeholder="Um produto por linha; nome, dose/ha, unidade"></textarea></label><label>Alvos, validação e observações<textarea name="Observação" rows="4" maxlength="4000" placeholder="Alvos, bula, compatibilidade, data efetiva"></textarea></label><div class="actions"><button type="button" data-gps>Marcar GPS</button><output></output></div><button>Salvar aplicação</button></form><p role="status"></p></div></div>
 <div class="panel"><h2>Histórico por pivô</h2><label>Filtrar pivô<input id="ap-field-filter" placeholder="Nº ou nome do pivô"></label><p id="ap-record-count" class="small" role="status"></p><div id="ap-record-list"></div><p><a data-page href="?modulo=relatorios">Abrir relatórios completos e exportar CSV</a></p></div></section>
+<section id="splitai" hidden>
+<div class="panel si-panel"><h2>Seleção de parentais e simulação do split</h2><p class="small">P50 = data em que 50% das plantas estão liberando pólen; S50 = data em que 50% apresentam estigmas (apontando + receptivos). Use apenas avaliações comparáveis. A aptidão parental não comprova mérito do híbrido.</p><p><a class="arc-shortcut" data-page href="?modulo=historico-tecnico">Importar avaliações de pesquisa (Excel) ›</a></p>
+<label>Ensaio / local e data de plantio<select id="si-env"></select></label><p id="si-info" role="status"></p><div class="resultgrid" id="si-overview"></div>
+<div class="fields"><label>Fêmea<input id="si-f" list="si-codes" placeholder="Digite a linhagem"></label><label>Macho 1<input id="si-m1" list="si-codes" placeholder="Digite a linhagem"></label><label>Macho 2 (opcional)<input id="si-m2" list="si-codes"></label><label>Data prevista da semeadura da fêmea<input id="si-plant" type="date"></label></div><datalist id="si-codes"></datalist><p class="small">Positivo = macho plantado depois da fêmea. Negativo = macho plantado antes. Valores de P50/S50 são medianas em dias após plantio (DAP); a janela observada não é intervalo de confiança.</p><div id="si-scenario"></div><div class="actions"><button id="si-export" class="secondary" type="button" disabled>Exportar simulação CSV</button><button id="si-print" type="button" class="secondary">Imprimir análise / PDF</button></div></div>
+<div class="panel si-panel"><h2>Cruzamentos candidatos para testcross</h2><p class="small">Critérios conservadores: fêmea sem perfilhos em pelo menos duas parcelas avaliadas; macho com intensidade de pólen alta em todas as parcelas avaliadas (mínimo duas), pico de plantas com pólen e P50/S50 disponíveis. Não inferimos parentesco nem heterose pelos códigos. Compare grupos heteróticos, sanidade e desempenho do híbrido antes de avançar.</p><div id="si-pairs"></div></div>
+<div class="panel si-panel"><h2>Banco de linhagens</h2><div class="fields"><label>Buscar material<input id="si-search" placeholder="Código da linhagem"></label><label>Ordenar por<select id="si-sort"><option value="code">Código</option><option value="female">Fêmea: sem perfilhos e estigma</option><option value="male">Macho: intensidade e pico de pólen</option><option value="p">P50 mais precoce</option><option value="s">S50 mais precoce</option></select></label></div><div class="arc-table"><table id="si-table"><thead></thead><tbody></tbody></table></div><div class="actions arc-pager"><button id="si-prev" class="secondary" type="button">Anterior</button><span id="si-page"></span><button id="si-next" class="secondary" type="button">Próxima</button></div><button id="si-bank-csv" class="secondary" type="button">Exportar banco CSV</button></div></section>
 <section id="arquivo" hidden>
 <div class="panel ap-archive"><h2>Base técnica de campo</h2><p class="small">Importe planilhas Excel no próprio aparelho. O histórico original fica separado dos lançamentos atuais, sem converter contagens em porcentagens sem conhecer a amostra.</p><label>Selecionar planilhas (.xlsx)<input id="arc-files" type="file" accept=".xlsx" multiple></label><p id="arc-status" role="status">Nenhum arquivo selecionado.</p><button id="arc-import" type="button" disabled>Importar planilhas selecionadas</button><p class="small">Arquivos idênticos não são duplicados. A importação não envia dados ao servidor. Também é possível importar o histórico preparado em <a data-page href="?modulo=backup">Backup e restauração</a>.</p></div>
 <div class="panel ap-archive"><h2>Consultar registros</h2><div class="fields"><label>Categoria<select id="arc-category"><option value="">Todas</option><option value="florescimento">Florescimento</option><option value="parcelas">Parcelas e genótipos</option><option value="pesquisa">Caderno de pesquisa</option><option value="despendoamento">Despendoamento</option></select></label><label>Arquivo<select id="arc-dataset"></select></label><label>Aba<select id="arc-sheet"></select></label><label>Pesquisar parcela, genótipo ou outro dado<input id="arc-search" placeholder="Digite o código ou termo"></label></div><p id="arc-info" role="status"></p><div id="arc-metrics" class="resultgrid"></div>
@@ -66,7 +74,7 @@ body .panel,#trial-app .stats div{background:var(--surface);color:var(--ink);bor
 <details><summary>Método e coleta em campo</summary><p>Meça uma linha por vez. Para comparar regulagens, faça repetições em pontos diferentes e identifique cada ponto. Em plantas emergidas, uma distância longa também pode refletir falha de emergência.</p><p>O CV geral usa todos os intervalos: 100 × desvio-padrão amostral ÷ média. Com alvo informado, classificamos como múltiplo até 0,5× o alvo, aceitável acima de 0,5× e até 1,5×, e falho acima de 1,5×. A precisão é 100 × desvio-padrão amostral dos aceitáveis ÷ alvo e exige ao menos dois intervalos aceitáveis.</p><p><a href="https://crops.extension.iastate.edu/encyclopedia/plant-uniformity-measurements" target="_blank" rel="noopener">Iowa State University · uniformidade e índices de Kachman e Smith</a> · <a href="https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/476771/1/Semeaduramilho1.pdf" target="_blank" rel="noopener">Embrapa · avaliação da distribuição longitudinal</a></p></details>
 <h3>Histórico neste aparelho</h3><div id="listaAval" class="wide small"></div></section>
 <section id="agenda" class="panel addon"><div class="fields"><div><label>Data da atividade</label><input id="taskData" type="date"></div><div><label>Fazenda / pivô</label><input id="taskArea" placeholder="Pivô 04"></div><div><label>Atividade</label><select id="taskTipo"><option>Plantio</option><option>Avaliação de emergência</option><option>Avaliação de distribuição</option><option>Inspeção de campo</option><option>Florescimento</option><option>Despendoamento</option></select></div><div><label>Observação</label><input id="taskNota" placeholder="Ex.: conferir população"></div></div><div class="actions"><button id="addTask">Adicionar à agenda</button></div><div id="listaTask" class="wide small"></div></section>
-<section id="flores" class="panel"><p><a data-page class="arc-shortcut" href="?modulo=historico-tecnico&tipo=florescimento">Ver contagens importadas e gráfico histórico por data ›</a></p><style>
+<section id="flores" class="panel"><p><a class="arc-shortcut" data-page href="?modulo=inteligencia-de-splits">Simular split de plantio por linhagem ›</a></p><p><a data-page class="arc-shortcut" href="?modulo=historico-tecnico&tipo=florescimento">Ver contagens importadas e gráfico histórico por data ›</a></p><style>
 body #flores.panel{padding:0;background:transparent;border:0}
 #flores #fl-app{--fl-accent:#adeda6;--fl-surface:#202927;--fl-border:#394d43}
 #flores .fl-block{background:var(--fl-surface);border:1px solid var(--fl-border);border-radius:14px;padding:clamp(14px,2vw,22px);margin:14px 0}
@@ -153,7 +161,7 @@ body #flores.panel{padding:0;background:transparent;border:0}
 <div class="wide"><table><thead><tr><th>Material</th><th>Grãos/espiga</th><th>Espaçamento real</th><th>Bruto após área (sacos/ha)</th><th>Com aproveitamento (sacos/ha)</th><th>Simulação (sacos/ha)</th><th></th></tr></thead><tbody id="epTable"></tbody></table></div>
 <div class="actions"><button class="secondary" type="button" id="epClear">Limpar comparação</button></div>
 <details><summary>Como a estimativa é calculada</summary><p>Grãos/espiga = total de grãos ÷ espigas coletadas. Metros lineares = número de amostragens × linhas por amostragem × comprimento de cada linha. Área amostrada = metros lineares × espaçamento em metros. Plantas/ha equivalente = total de plantas × 10.000 ÷ área amostrada. Sacos brutos/ha após desconto de área = plantas/ha equivalente × grãos/espiga × fração de área produtiva ÷ sementes por saco. Sacos estimados/ha = sacos brutos × fração de aproveitamento. A simulação mantém a densidade linear observada e altera apenas o espaçamento.</p><p>As perdas são hipóteses, não uma medição. Use amostras representativas do talhão; não confunda grãos totais com médias nem plantas produtivas com população total.</p></details>
-</section><section id="pesquisa" class="panel"><p><a data-page class="arc-shortcut" href="?modulo=historico-tecnico&tipo=parcelas">Buscar parcelas, genótipos e croquis em planilhas ›</a></p><p><a data-page class="arc-shortcut" href="?modulo=historico-tecnico&tipo=pesquisa">Consultar cadernos e avaliações de pesquisa ›</a></p><div id="trial-app">
+</section><section id="pesquisa" class="panel"><p><a class="arc-shortcut" data-page href="?modulo=inteligencia-de-splits">Comparar parentais e simular cruzamentos ›</a></p><p><a data-page class="arc-shortcut" href="?modulo=historico-tecnico&tipo=parcelas">Buscar parcelas, genótipos e croquis em planilhas ›</a></p><p><a data-page class="arc-shortcut" href="?modulo=historico-tecnico&tipo=pesquisa">Consultar cadernos e avaliações de pesquisa ›</a></p><div id="trial-app">
 <style>
 #trial-app label{font-size:.92rem}#trial-app textarea{border:1px solid #bbcfbf;border-radius:9px;width:100%;font:inherit;padding:10px}#trial-app .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}#trial-app .tabs button{background:#edf4ef;color:#204832}#trial-app .tabs button[aria-pressed=true]{background:#155d43;color:white}#trial-app .scroll{overflow:auto}#trial-app table{min-width:350px}#trial-app output{display:block;margin:10px 0}#trial-app .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}#trial-app .stats div{padding:12px;background:var(--well);border-radius:9px}#trial-app .stats b{display:block;font-size:1.3rem}#trial-app img{max-width:100%;max-height:280px}#trial-app details{margin:12px 0}
 </style>
@@ -339,7 +347,7 @@ const el=id=>document.getElementById(id);
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
 const fmt=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:2});
 const sections=[...document.querySelectorAll('main > section, #planejar')];
-const pages = {arquivo:['historico-tecnico','Histórico técnico e planilhas'],registros:['registros','Registros e aplicações'],backup:['backup','Backup e restauração'],conhecimento:['conhecimento','Conhecimento agronômico'],estimativa:['estimativa-de-producao','Estimativa de produção de sementes'],ferramentas:['ferramentas','Ferramentas do Agrônomo'],"planejar": ["planejamento", "Planejamento"], "linhagens": ["linhagens", "Linhagens"], "agenda": ["calendario", "Calendário"], "avaliacoes": ["qualidade-do-plantio", "Qualidade do plantio"], "flores": ["florescimento", "Florescimento"], "desp": ["despendoamento", "Despendoamento"], "pesquisa": ["pesquisa-de-producao", "Pesquisa de produção"], "diario": ["painel-diario", "Painel diário"], "relatorio": ["relatorios", "Relatórios"]};
+const pages = {splitai:['inteligencia-de-splits','Inteligência de splits e linhagens'],arquivo:['historico-tecnico','Histórico técnico e planilhas'],registros:['registros','Registros e aplicações'],backup:['backup','Backup e restauração'],conhecimento:['conhecimento','Conhecimento agronômico'],estimativa:['estimativa-de-producao','Estimativa de produção de sementes'],ferramentas:['ferramentas','Ferramentas do Agrônomo'],"planejar": ["planejamento", "Planejamento"], "linhagens": ["linhagens", "Linhagens"], "agenda": ["calendario", "Calendário"], "avaliacoes": ["qualidade-do-plantio", "Qualidade do plantio"], "flores": ["florescimento", "Florescimento"], "desp": ["despendoamento", "Despendoamento"], "pesquisa": ["pesquisa-de-producao", "Pesquisa de produção"], "diario": ["painel-diario", "Painel diário"], "relatorio": ["relatorios", "Relatórios"]};
 function currentModule(){
  const url=new URL(location.href);
  const legacy=url.hash.slice(1);
@@ -1797,16 +1805,19 @@ function sheetTable(name,rows,date1904=false){
   const h=rows[i].map(canon),has=(...a)=>a.every(k=>h.includes(k));
   if(has('femea/macho','tipo','data','florescidas','estigma apontando','estigma receptivo')){hi=i;kind='florescimento';break}
   if(has('parcela','genotipo')){hi=i;kind='parcelas';break}
+  if(has('parcela','linhagem','rep.','50% masc.','50% fem.')){hi=i;kind='split_parcelas';break}
+  if(has('parcela','linhagem','rep.','plantas na area util','soltando polen','estigma apontando','estigma receptivo')){hi=i;kind='split_contagens';break}
+  if(has('linhagem','repeticoes','plantio → 50% masculino (dias)')){hi=i;kind='pesquisa';break}
   if(has('ponto','plantas avaliadas','com pendao')){hi=i;kind='despendoamento';break}
   if(has('genotype','general order','data de plantio')||has('categoria','classe/ alvo','formulas/produtos comercial')){hi=i;kind='pesquisa';break}
  }
- if(hi<0&&['resumo','blocos','excluidos'].includes(sn))hi=0;
+ if(hi<0&&['resumo','blocos','excluidos','ensaio','por linhagem','espigas','excluidas'].includes(sn))hi=0;
  if(hi<0&&sn!=='croqui'&&sn!=='nº ensaio e excluidos')return null;
  const width=Math.min(100,Math.max(...rows.map(r=>r.length)));
  const headers=hi<0?Array.from({length:width},(_,i)=>'Coluna '+(i+1)):Array.from({length:width},(_,i)=>cell(rows[hi][i]).trim()||'Coluna '+(i+1));
  const data=rows.slice(hi+1).map(r=>headers.map((h,i)=>{
   let v=r[i]??null;const n=canon(h);
-  if(n==='data'||n==='data de plantio'||n==='p50%   (data)'||n.startsWith('data da recomendacao')||n==='s50 %')v=iso(v,date1904);
+  if(n==='data'||n==='data de plantio'||n==='p50%   (data)'||n.startsWith('data da recomendacao')||n==='s50 %'||['50% masc.','50% fem.','inicio polen','fim polen','inicio estigma','fim receptividade'].includes(n))v=iso(v,date1904);
   return v;
  }));
  return {name,kind,headers,rows:data};
@@ -1943,6 +1954,172 @@ $('arc-csv').onclick=()=>{if(!selectedTable)return;const quote=v=>{let s=cell(v)
 $('arc-print').onclick=()=>window.print();
 function navigate(){if(!$('arquivo').hidden){const cat=new URL(location.href).searchParams.get('tipo');if(['florescimento','parcelas','pesquisa','despendoamento'].includes(cat))$('arc-category').value=cat;populateBooks()}}
 window.addEventListener('agroplan:pagina',navigate);navigate();
+})();
+
+</script><script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id),DAY=86400000;
+const canon=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim().toLowerCase();
+const str=v=>String(v??'').trim();
+const num=v=>v!=null&&str(v)!==''&&/^[-+]?\d+(?:[.,]\d+)?$/.test(str(v))?Number(str(v).replace(',','.')):null;
+function day(v){
+ if(typeof v==='number'&&v>=20000&&v<80000)return v-25569;
+ const s=str(v),i=s.match(/^(\d{4})-(\d{2})-(\d{2})(?:$|[ T])/),b=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+ const iso=i?i.slice(1,4).join('-'):b?b[3]+'-'+b[2].padStart(2,'0')+'-'+b[1].padStart(2,'0'):'';
+ if(!iso)return null;const n=Date.parse(iso+'T00:00:00Z');return Number.isFinite(n)&&new Date(n).toISOString().slice(0,10)===iso?n/DAY:null;
+}
+const date=d=>d===null||!Number.isFinite(d)?'—':new Date(Math.round(d)*DAY).toISOString().slice(0,10);
+const showDate=d=>date(d)==='—'?'—':date(d).split('-').reverse().join('/');
+const fmt=n=>n==null||!Number.isFinite(n)?'—':n.toLocaleString('pt-BR',{maximumFractionDigits:1});
+const signed=n=>n==null?'—':(n>0?'+':'')+fmt(n);
+const values=a=>a.filter(x=>x!=null&&Number.isFinite(x));
+const mean=a=>{const v=values(a);return v.length?v.reduce((s,x)=>s+x,0)/v.length:null};
+function median(a){const v=values(a).sort((a,b)=>a-b);return v.length?(v[(v.length-1)>>1]+v[v.length>>1])/2:null}
+function range(a){const v=values(a);return v.length>1?[Math.min(...v),Math.max(...v)]:null}
+const elem=(tag,v)=>{const e=document.createElement(tag);e.textContent=v;return e};
+const header=(t,...keys)=>t.headers.findIndex(x=>keys.map(canon).includes(canon(x)));
+const field=(t,r,...keys)=>r[header(t,...keys)];
+function first50(points){
+ let prev=null;
+ for(const p of points){
+  if(p.y===50)return {d:p.d,gap:0,method:'observado exatamente em 50%'};
+  if(p.y>50){if(prev&&prev.y<50&&p.d>prev.d&&p.d-prev.d<=7)return {d:prev.d+(50-prev.y)/(p.y-prev.y)*(p.d-prev.d),gap:p.d-prev.d,method:'interpolado entre avaliações'};return null}
+  prev=p;
+ }
+ return null;
+}
+function curve(rows,t,kind){
+ const by=new Map();
+ for(const r of rows){
+  const d=day(field(t,r,'Data')),n=num(field(t,r,'Plantas na área útil')),p=num(field(t,r,'Soltando pólen')),a=num(field(t,r,'Estigma apontando')),b=num(field(t,r,'Estigma receptivo'));
+  const v=kind==='p'?p:kind==='s'?(a!=null&&b!=null?a+b:null):b;
+  if(d==null||n==null||n<=0||v==null||v<0||v>n)continue;
+  const y=v/n*100;if(!by.has(d))by.set(d,y);else if(by.get(d)!==y)by.set(d,null);
+ }
+ return [...by].filter(([d,y])=>y!=null).map(([d,y])=>({d,y})).sort((a,b)=>a.d-b.d);
+}
+function marker(recorded,onset,plant,curveResult){
+ const ok=recorded!=null&&recorded>plant&&recorded-plant<=365&&(onset==null||recorded>=onset);
+ if(ok&&(!curveResult||Math.abs(curveResult.d-recorded)<=3))return {dap:recorded-plant,method:'registrado',gap:0};
+ if(curveResult&&curveResult.d>plant&&curveResult.d-plant<=365)return {dap:curveResult.d-plant,method:'curva '+curveResult.method,gap:curveResult.gap};
+ return {dap:null,method:'não estimável',gap:null};
+}
+function peak(points){return points.length?Math.max(...points.map(p=>p.y)):null}
+function observed(){
+ const books=JSON.parse(localStorage.getItem('agroplan_archive_v1')||'[]'),result=[],envs=new Map(),seen=new Set();
+ for(const book of books){
+  const tables=book.tables||[],meta=tables.find(t=>canon(t.name)==='ensaio'),pt=tables.find(t=>t.kind==='split_parcelas' || (header(t,'50% masc.')>=0&&header(t,'50% fem.')>=0)),ct=tables.find(t=>t.kind==='split_contagens'||header(t,'Plantas na área útil')>=0&&header(t,'Soltando pólen')>=0);
+  if(pt&&meta){
+   const get=k=>meta.rows.find(r=>canon(r[0])===canon(k))?.[1],plant=day(get('Data de plantio')),loc=str(get('Local')),name=str(get('Ensaio'));
+   if(plant==null||!loc)continue;const en=loc+' · '+date(plant)+' · '+name;envs.set(en,{label:en,rich:true});
+   const by=new Map(),plotkey=(t,r)=>[field(t,r,'Parcela'),field(t,r,'Linhagem'),field(t,r,'Rep.')].map(str).join('|');
+   if(ct)for(const r of ct.rows){const k=plotkey(ct,r);if(!by.has(k))by.set(k,[]);by.get(k).push(r)}
+   for(const r of pt.rows){
+    const g=str(field(pt,r,'Linhagem')),plot=plotkey(pt,r);if(!g||canon(g)==='buffer'||seen.has(en+'|'+plot))continue;seen.add(en+'|'+plot);
+    const raw=by.get(plot)||[],p=ct?curve(raw,ct,'p'):[],s=ct?curve(raw,ct,'s'):[],re=ct?curve(raw,ct,'r'):[];
+    const pm=marker(day(field(pt,r,'50% masc.')),day(field(pt,r,'Início pólen')),plant,first50(p)),sm=marker(day(field(pt,r,'50% fem.')),day(field(pt,r,'Início estigma')),plant,first50(s));
+    result.push({env:en,g,plot,p:pm.dap,s:sm.dap,pMethod:pm.method,sMethod:sm.method,pGap:pm.gap,sGap:sm.gap,till:canon(field(pt,r,'Perfilhos')),int:canon(field(pt,r,'Int. pólen')),peakP:peak(p),peakR:peak(re),dur:num(field(pt,r,'Duração pólen (d)')),pop:num(field(pt,r,'Plantas/ha')),h:num(field(pt,r,'Alt. planta (cm)')),gs:num(field(pt,r,'Greensnap (%)')),yield:num(field(pt,r,'kg/ha')),source:book.name});
+   }
+  }
+  for(const t of tables){
+   if(header(t,'Genotype')<0||header(t,'Data de plantio')<0||header(t,'P50% (data)')<0||header(t,'s50 %')<0)continue;
+   for(const r of t.rows){
+    const g=str(field(t,r,'Genotype')),plant=day(field(t,r,'Data de plantio')),loc=[field(t,r,'Fazenda'),field(t,r,'Região')].map(str).filter(Boolean).join(' · ');
+    if(!g||canon(g)==='buffer'||plant==null||!loc)continue;
+    const en=loc+' · '+date(plant),plot=[field(t,r,'Trial group'),field(t,r,'General Order'),g].map(str).join('|'),k=en+'|'+plot;
+    if(seen.has(k))continue;seen.add(k);envs.set(en,{label:en,rich:false});
+    const p=day(field(t,r,'P50% (data)')),s=day(field(t,r,'s50 %'));
+    const valid=d=>d!=null&&d>plant&&d-plant<=365?d-plant:null;
+    result.push({env:en,g,plot,p:valid(p),s:valid(s),pMethod:'registrado',sMethod:'registrado',pGap:null,sGap:null,till:'',int:'',peakP:null,peakR:null,dur:null,pop:num(field(t,r,'População (pl/ha)')),h:null,gs:null,yield:null,source:book.name});
+   }
+  }
+ }
+ return {result,envs};
+}
+function summarize(rows){
+ const group=new Map();
+ for(const r of rows){if(!group.has(r.g))group.set(r.g,[]);group.get(r.g).push(r)}
+ return [...group].map(([g,a])=>{
+  const p=values(a.map(r=>r.p)),s=values(a.map(r=>r.s)),t=a.filter(r=>['nao','sim'].includes(r.till)),ints=a.filter(r=>['alta','media','baixa'].includes(r.int));
+  return {g,rows:a,n:a.length,p:median(p),s:median(s),pN:p.length,sN:s.length,pRange:range(p),sRange:range(s),asi:median(a.filter(r=>r.p!=null&&r.s!=null).map(r=>r.s-r.p)),no:t.filter(r=>r.till==='nao').length,tN:t.length,high:ints.filter(r=>r.int==='alta').length,iN:ints.length,peakP:mean(a.map(r=>r.peakP)),peakR:mean(a.map(r=>r.peakR)),dur:mean(a.map(r=>r.dur)),pop:mean(a.map(r=>r.pop)),h:mean(a.map(r=>r.h)),gs:Math.max(-1,...values(a.map(r=>r.gs))),pCurve:a.filter(r=>r.p!=null&&r.pMethod.startsWith('curva')).length,sCurve:a.filter(r=>r.s!=null&&r.sMethod.startsWith('curva')).length,pGap:Math.max(0,...values(a.map(r=>r.pGap))),sGap:Math.max(0,...values(a.map(r=>r.sGap)))};
+ });
+}
+function scenario(f,m){
+ if(!f||!m||f.g===m.g)return null;
+ if(f.s==null||m.p==null)return null;
+ const split=f.s-m.p,fa=f.rows.map(r=>r.s).filter(x=>x!=null),ma=m.rows.map(r=>r.p).filter(x=>x!=null);
+ const bounds=fa.length>=2&&ma.length>=2?[Math.min(...fa)-Math.max(...ma),Math.max(...fa)-Math.min(...ma)]:null;
+ return {f,m,split,bounds,weak:fa.length<2||ma.length<2,shorter:f.h!=null&&m.h!=null&&m.h<f.h};
+}
+const femOK=f=>f.tN>=2&&f.tN===f.n&&f.no===f.n&&f.sN>=2&&!canon(f.g).startsWith('macho ');
+const maleOK=m=>m.iN>=2&&m.iN===m.n&&m.high===m.n&&m.pN>=2&&m.peakP!=null&&m.peakP>=50&&!canon(m.g).startsWith('femea ');
+function pairs(stats){
+ return stats.filter(femOK).flatMap(f=>stats.filter(maleOK).map(m=>scenario(f,m)).filter(Boolean)).sort((a,b)=>b.m.peakP-a.m.peakP||Number(a.shorter)-Number(b.shorter)||Math.abs(a.split)-Math.abs(b.split)||(b.f.peakR??-1)-(a.f.peakR??-1)).slice(0,12);
+}
+let observations=[],groups=[],filtered=[],pg=0,savedSc=[];
+function opt(sel,choices,wanted){sel.replaceChildren();for(const [v,l] of choices){const o=elem('option',l);o.value=v;sel.append(o)}if(choices.some(x=>x[0]===wanted))sel.value=wanted}
+function metric(root,k,v){const d=document.createElement('div');d.className='stat';d.append(elem('span',k),elem('strong',v));root.append(d)}
+function init(){
+ try{
+  const data=observed(),old=$('si-env').value;observations=data.result;const choices=[...data.envs].sort((a,b)=>Number(b[1].rich)-Number(a[1].rich)).map(([k,v])=>[k,v.label]);
+  opt($('si-env'),choices,old);updateEnv();
+ }catch(e){$('si-info').textContent='Não foi possível ler a base local: '+e.message}
+}
+function updateEnv(){
+ const rows=observations.filter(r=>r.env===$('si-env').value);groups=summarize(rows);$('si-info').textContent=groups.length?groups.length+' linhagens em '+rows.length+' parcelas · uma época/local.':'Importe uma planilha com P50/S50 ou contagens por parcela na Base Técnica.';
+ const root=$('si-overview');root.replaceChildren();metric(root,'Linhagens',groups.length);metric(root,'Parcelas P50 válidas',rows.filter(r=>r.p!=null).length);metric(root,'Parcelas S50 válidas',rows.filter(r=>r.s!=null).length);metric(root,'Fêmeas elegíveis',groups.filter(femOK).length);metric(root,'Machos elegíveis',groups.filter(maleOK).length);
+ const codes=$('si-codes');codes.replaceChildren();for(const g of groups){const o=document.createElement('option');o.value=g.g;codes.append(o)}
+ for(const id of ['si-f','si-m1','si-m2'])if(!groups.some(g=>canon(g.g)===canon($(id).value)))$(id).value='';
+ renderPairs();pg=0;renderBank();renderScenario();
+}
+function renderPairs(){
+ const root=$('si-pairs');root.replaceChildren();const cand=pairs(groups);
+ if(!cand.length){root.append(elem('p','Ainda não há dados de perfilhos, intensidade e contagens suficientes para propor pares neste ensaio. A simulação manual de P50/S50 continua disponível.'));return}
+ for(const x of cand){
+  const row=document.createElement('div');row.className='si-pair';const info=document.createElement('div');info.append(elem('strong',x.f.g+' ♀ × '+x.m.g+' ♂'),elem('p','Split '+signed(x.split)+' d · pico pólen '+fmt(x.m.peakP)+'% · pico estigma receptivo '+fmt(x.f.peakR)+'%'+(x.shorter?' · macho mais baixo: conferir':'')+(x.m.gs>0?' · greensnap observado no macho: '+fmt(x.m.gs)+'%':'')));
+  const b=elem('button','Simular');b.type='button';b.className='secondary';b.onclick=()=>{$('si-f').value=x.f.g;$('si-m1').value=x.m.g;$('si-m2').value='';renderScenario();$('si-f').scrollIntoView({behavior:'smooth',block:'center'})};row.append(info,b);root.append(row);
+ }
+}
+function line(root,v,cls=''){const p=elem('p',v);if(cls)p.className=cls;root.append(p)}
+function renderScenario(){
+ const root=$('si-scenario');root.replaceChildren();savedSc=[];
+ const find=id=>groups.find(g=>canon(g.g)===canon($(id).value));
+ const f=find('si-f'),m1=find('si-m1'),m2=find('si-m2'),plant=day($('si-plant').value);
+ $('si-export').disabled=true;if(!f||!m1){line(root,'Selecione uma fêmea e um macho do mesmo ensaio.');return}
+ for(const [m,label] of [[m1,'Macho 1'],[m2,'Macho 2']]){
+  if(!m)continue;const x=scenario(f,m),card=document.createElement('div');card.className='si-card';root.append(card);card.append(elem('strong',label+': '+f.g+' ♀ × '+m.g+' ♂'));
+  if(!x){line(card,'Sem P50/S50 comparáveis ou parentais iguais. Não calcular split.','si-warning');continue}
+  const shift=Math.round(x.split),plan=shift===0?'Mesmo dia de plantio (arredondado).':('Macho '+Math.abs(shift)+' dia(s) '+(shift>0?'depois':'antes')+' da fêmea.');
+  line(card,'Split de plantio estimado: '+signed(x.split)+' dias. '+plan);
+  line(card,'Fêmea S50 '+fmt(f.s)+' DAP · n='+f.sN+' ('+f.sCurve+' pela curva); macho P50 '+fmt(m.p)+' DAP · n='+m.pN+' ('+m.pCurve+' pela curva).');
+  line(card,'Variação observada dos splits: '+(x.bounds?signed(x.bounds[0])+' a '+signed(x.bounds[1])+' d.':'Amostras insuficientes para faixa.')+' Maior intervalo entre contagens interpoladas: '+Math.max(f.sGap,m.pGap)+' d.');
+  if(plant!=null)line(card,'Plantio fêmea: '+showDate(plant)+' · plantio macho: '+showDate(plant+shift)+' · 50% estigmas previsto: '+showDate(plant+f.s)+' · 50% pólen previsto: '+showDate(plant+shift+m.p)+'. Datas arredondadas.');
+  line(card,'Perfilhos: '+f.no+'/'+f.tN+' parcelas sem perfilhos; pólen alto: '+m.high+'/'+m.iN+' parcelas. Pico pólen médio '+fmt(m.peakP)+'%; estigma receptivo médio '+fmt(f.peakR)+'%.');
+  if(x.shorter)line(card,'Atenção: altura registrada do macho ('+fmt(m.h)+' cm) inferior à fêmea ('+fmt(f.h)+' cm). Validar posicionamento e dispersão de pólen.','si-warning');
+  if(x.weak)line(card,'Evidência limitada: menos de duas avaliações válidas em um parental.','si-warning');
+  line(card,'Estimativa exploratória de um ambiente, não recomendação definitiva. Confirmar grupo heterótico, repetição em outra época e resultado do testcross.','si-warning');savedSc.push({x,shift,plant});
+ }
+ $('si-export').disabled=!savedSc.length;
+}
+const bankHeaders=['Linhagem','Parcelas','P50 DAP (n)','S50 DAP (n)','ASI mediana (d)','Sem perfilhos','Intensidade alta','Pico pólen médio %','Pico estigma receptivo %','Duração pólen d','População média pl/ha','Altura cm','Greensnap máx. %'];
+function bankRow(g){return [g.g,g.n,fmt(g.p)+' ('+g.pN+')',fmt(g.s)+' ('+g.sN+')',signed(g.asi),g.tN?g.no+'/'+g.tN:'—',g.iN?g.high+'/'+g.iN:'—',fmt(g.peakP),fmt(g.peakR),fmt(g.dur),fmt(g.pop),fmt(g.h),g.gs>=0?fmt(g.gs):'—']}
+function renderBank(){
+ const q=canon($('si-search').value),sort=$('si-sort').value;filtered=groups.filter(g=>canon(g.g).includes(q)).sort((a,b)=>{
+ if(sort==='female')return Number(femOK(b))-Number(femOK(a))||(b.peakR??-1)-(a.peakR??-1);
+ if(sort==='male')return Number(maleOK(b))-Number(maleOK(a))||(b.peakP??-1)-(a.peakP??-1);
+ if(sort==='p'||sort==='s')return (a[sort]??Infinity)-(b[sort]??Infinity);return a.g.localeCompare(b.g)
+ });
+ const table=$('si-table'),h=table.querySelector('thead'),body=table.querySelector('tbody');h.replaceChildren();body.replaceChildren();const head=document.createElement('tr');[...bankHeaders,'Usar no split'].forEach(v=>head.append(elem('th',v)));h.append(head);
+ pg=Math.max(0,Math.min(pg,Math.ceil(filtered.length/35)-1));for(const g of filtered.slice(pg*35,(pg+1)*35)){const tr=document.createElement('tr');bankRow(g).forEach(v=>tr.append(elem('td',v)));const t=document.createElement('td');for(const [id,label] of [['si-f','♀'],['si-m1','♂1'],['si-m2','♂2']]){const b=elem('button',label);b.type='button';b.className='secondary';b.title='Usar '+g.g+' em '+label;b.onclick=()=>{$(id).value=g.g;renderScenario();$(id).scrollIntoView({behavior:'smooth',block:'center'})};t.append(b)}tr.append(t);body.append(tr)}
+ $('si-page').textContent=(filtered.length?pg+1:0)+' / '+Math.ceil(filtered.length/35);$('si-prev').disabled=pg===0;$('si-next').disabled=(pg+1)*35>=filtered.length;$('si-bank-csv').disabled=!filtered.length;
+}
+function csv(name,rows){const quote=v=>{let x=str(v);if(/^[=+\-@\t\r]/.test(x)&&typeof v!=='number')x="'"+x;return '"'+x.replaceAll('"','""')+'"'};const b=new Blob(['\uFEFF'+rows.map(r=>r.map(quote).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+$('si-env').onchange=updateEnv;for(const id of ['si-f','si-m1','si-m2','si-plant'])$(id).oninput=renderScenario;$('si-search').oninput=$('si-sort').onchange=()=>{pg=0;renderBank()};$('si-prev').onclick=()=>{pg--;renderBank()};$('si-next').onclick=()=>{pg++;renderBank()};
+$('si-bank-csv').onclick=()=>csv('AgroPlan-banco-linhagens.csv',[bankHeaders,...filtered.map(bankRow)]);
+$('si-export').onclick=()=>csv('AgroPlan-simulacao-splits.csv',[['Ensaio','Fêmea','Macho','S50 DAP','P50 DAP','Split estimado (d)','Split arredondado','Fêmea n','Macho n','Plantio fêmea','Plantio macho','Aviso'],...savedSc.map(({x,shift,plant})=>[$('si-env').value,x.f.g,x.m.g,x.f.s,x.m.p,x.split,shift,x.f.sN,x.m.pN,plant==null?'':date(plant),plant==null?'':date(plant+shift),'Estimativa exploratória, validar em testcross'])]);
+$('si-print').onclick=()=>window.print();
+window.addEventListener('agroplan:pagina',()=>{if(!$('splitai').hidden)init()});if(!$('splitai').hidden)init();
 })();
 
 </script></body></html>
