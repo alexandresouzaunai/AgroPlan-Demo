@@ -9,9 +9,27 @@ body .panel,#trial-app .stats div{background:var(--surface);color:var(--ink);bor
 @media(max-width:820px){.homegroups{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.mast,main{padding-left:16px;padding-right:16px}.pagehead{padding:12px 0 18px}.homegroups{grid-template-columns:1fr;gap:18px}.module-card{min-height:0;padding:13px 31px 13px 15px}.fields,.fields.three{grid-template-columns:1fr}.actions button{max-width:100%}.resultgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:9px}.stat strong{font-size:1.3rem}.wide,.scroll{max-width:100%;overflow-x:auto}}
 @media print{:root{color-scheme:light}.mast,.pagehead .home-link,#book-bar,.homegroups{display:none!important}body,main,.panel,.stat,.total,.hint,#trial-app .stats div,body .panel,input,select,textarea{background:white!important;color:black!important}body :is(h1,h2,h3,span,strong,label,em,p,th,td,summary){color:black!important}.pagehead{padding:0 0 10px}}
-</style><style>.quicktools{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}.quicktools a{background:#304439;padding:9px 13px;border-radius:7px}#toolChoice{margin-bottom:16px}#cvDetails,#avaliacoes details{margin:15px 0}#toolResult .stat strong{overflow-wrap:anywhere}#avaliacoes h2{margin-top:14px}@media print{.quicktools,#avaliacoes>a,#teamCvStatus{display:none}}</style><style>@media print{body.ep-print-result main>:not(#estimativa),body.ep-print-result #estimativa>:not(#epHeadline):not(#epStatus):not(#epResults):not(h2){display:none!important}body.ep-print-result .stat{break-inside:avoid}body.ep-print-result .stat strong{font-size:18px}body.ep-print-result .stat{padding:6px}}</style></head><body>
+</style><style>.quicktools{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}.quicktools a{background:#304439;padding:9px 13px;border-radius:7px}#toolChoice{margin-bottom:16px}#cvDetails,#avaliacoes details{margin:15px 0}#toolResult .stat strong{overflow-wrap:anywhere}#avaliacoes h2{margin-top:14px}@media print{.quicktools,#avaliacoes>a,#teamCvStatus{display:none}}</style><style>@media print{body.ep-print-result main>:not(#estimativa),body.ep-print-result #estimativa>:not(#epHeadline):not(#epStatus):not(#epResults):not(h2){display:none!important}body.ep-print-result .stat{break-inside:avoid}body.ep-print-result .stat strong{font-size:18px}body.ep-print-result .stat{padding:6px}}</style><style>
+.ap-quick textarea{width:100%;min-width:0;padding:10px;border:1px solid #bbcfbf;border-radius:9px;font:inherit;resize:vertical;background:#fff;color:#152f21}.ap-quick .fields{margin-bottom:12px}.ap-quick [role=group]{margin:12px 0 18px}.ap-quick [role=group] button{flex:1}.ap-quick [aria-pressed=true]{outline:2px solid #7ccea1;outline-offset:2px}.ap-keep{display:flex;align-items:center;gap:8px;margin:12px 0}.ap-keep input{width:20px;height:20px;flex:none}.ap-record{padding:10px 12px;margin:8px 0;border:1px solid #d6e4d8;border-radius:10px;overflow-wrap:anywhere}.ap-record summary{cursor:pointer;font-weight:650}.ap-record p{white-space:pre-wrap;margin:7px 0}.ap-record .small{font-weight:500}#backup hr{border:0;border-top:1px solid #a5bdb1;margin:22px 0}#ap-backup-status{white-space:pre-line;overflow-wrap:anywhere}#ap-backup-import:disabled{opacity:.55}@media(max-width:600px){.ap-quick input,.ap-quick select,.ap-quick textarea{font-size:16px}.ap-quick .fields{gap:10px}.ap-quick button,#backup button{min-height:44px}.ap-quick [role=group]{display:flex}.ap-record{padding:12px}}
+</style></head><body>
 <header><div class="mast"><a class="brand" data-page href="?"><i class="brandmark" aria-hidden="true"></i>AgroPlan</a><a class="home-link" id="to-home" data-page href="?">Todos os módulos</a></div></header>
-<main><aside hidden id="book-bar"><span id="book-state" role="status"></span> <button class="secondary" id="book-sync">Sincronizar</button> <button class="secondary" id="book-backup">Exportar pendências</button></aside><aside class="context">Modo neste aparelho · <a href="https://agroplan-equipe-unai.beneficialterrapin.chatgpt.site">Entrar na área da equipe</a></aside><div class="pagehead"><h1 tabindex="-1" id="page-title">Módulos de campo</h1></div><section id="inicio" class="homegroups" aria-label="Módulos do AgroPlan"><div class="module-group"><h2>Preparo da safra</h2><a data-page class="module-card" href="?modulo=ferramentas"><strong>Ferramentas do Agrônomo</strong><span>Calculadoras de semeadura, fertilidade, irrigação, operações e colheita.</span></a><a data-page class="module-card featured" href="?modulo=planejamento"><strong>Planejamento</strong><span>Calcule população, sementes por metro e sacos para o plantio.</span></a><a data-page class="module-card " href="?modulo=linhagens"><strong>Linhagens</strong><span>Cadastre materiais e consulte germinação e vigor.</span></a><a data-page class="module-card " href="?modulo=calendario"><strong>Calendário</strong><span>Organize as atividades por data e pivô.</span></a></div><div class="module-group"><h2>Avaliações de campo</h2><a data-page class="module-card " href="?modulo=qualidade-do-plantio"><strong>Qualidade do plantio</strong><span>Confira espaçamentos, CV, falhas e duplas.</span></a><a data-page class="module-card " href="?modulo=florescimento"><strong>Florescimento</strong><span>Registre a liberação de pólen e a receptividade dos estigmas.</span></a><a data-page class="module-card " href="?modulo=despendoamento"><strong>Despendoamento</strong><span>Registre ocorrências e agende reinspeções.</span></a></div><div class="module-group"><h2>Pesquisa e acompanhamento</h2><a data-page class="module-card featured" href="?modulo=estimativa-de-producao"><strong>Estimativa de produção de sementes</strong><span>Conte plantas produtivas e grãos por espiga; compare sacos de sementes por hectare.</span></a><a data-page class="module-card " href="?modulo=pesquisa-de-producao"><strong>Pesquisa de produção</strong><span>Acompanhe ensaios, parcelas e desempenho das linhagens.</span></a><a data-page class="module-card " href="?modulo=painel-diario"><strong>Painel diário</strong><span>Consulte a última vistoria e as pendências de cada pivô.</span></a><a data-page class="module-card featured" href="?modulo=conhecimento"><strong>Conhecimento agronômico</strong><span>Consulte vetores, sintomas, monitoramento e manejo integrado do milho.</span></a><a data-page class="module-card " href="?modulo=relatorios"><strong>Relatórios</strong><span>Filtre, imprima ou exporte os registros de campo.</span></a></div></section><div id="planejar" class="layout"><section><div class="panel"><h2>Dados do plantio</h2><div class="fields"><div><label for="fazenda">Fazenda / pivô</label><input id="fazenda" placeholder="Ex.: Fazenda A, pivô 04"></div><div><label for="area">Área total (hectares)</label><input id="area" type="number" min="0.01" step="any" value="71"></div><div><label for="linF">Linhas de fêmea</label><input id="linF" type="number" min="1" step="1" value="5"></div><div><label for="linM">Linhas de macho</label><input id="linM" type="number" min="1" step="1" value="2"></div><div><label for="codF">Código da linhagem fêmea</label><input id="codF" placeholder="Ex.: F001"></div><div><label for="codM">Código da linhagem macho</label><input id="codM" placeholder="Ex.: M001"></div></div>
+<main><aside hidden id="book-bar"><span id="book-state" role="status"></span> <button class="secondary" id="book-sync">Sincronizar</button> <button class="secondary" id="book-backup">Exportar pendências</button></aside><aside class="context">Modo neste aparelho · <a href="https://agroplan-equipe-unai.beneficialterrapin.chatgpt.site">Entrar na área da equipe</a></aside><div class="pagehead"><h1 tabindex="-1" id="page-title">Módulos de campo</h1></div><section id="inicio" class="homegroups" aria-label="Módulos do AgroPlan"><div class="module-group"><h2>Preparo da safra</h2><a data-page class="module-card" href="?modulo=ferramentas"><strong>Ferramentas do Agrônomo</strong><span>Calculadoras de semeadura, fertilidade, irrigação, operações e colheita.</span></a><a data-page class="module-card featured" href="?modulo=planejamento"><strong>Planejamento</strong><span>Calcule população, sementes por metro e sacos para o plantio.</span></a><a data-page class="module-card " href="?modulo=linhagens"><strong>Linhagens</strong><span>Cadastre materiais e consulte germinação e vigor.</span></a><a data-page class="module-card " href="?modulo=calendario"><strong>Calendário</strong><span>Organize as atividades por data e pivô.</span></a></div><div class="module-group"><h2>Avaliações de campo</h2><a data-page class="module-card " href="?modulo=qualidade-do-plantio"><strong>Qualidade do plantio</strong><span>Confira espaçamentos, CV, falhas e duplas.</span></a><a data-page class="module-card " href="?modulo=florescimento"><strong>Florescimento</strong><span>Registre a liberação de pólen e a receptividade dos estigmas.</span></a><a data-page class="module-card " href="?modulo=despendoamento"><strong>Despendoamento</strong><span>Registre ocorrências e agende reinspeções.</span></a></div><div class="module-group"><h2>Manejo e acompanhamento</h2><a data-page class="module-card featured" href="?modulo=registros"><strong>Registros e aplicações</strong><span>Registre monitoramentos, programe aplicações e acompanhe por pivô.</span></a><a data-page class="module-card" href="?modulo=backup"><strong>Backup e restauração</strong><span>Salve seus dados locais e recupere registros em outro aparelho.</span></a></div><div class="module-group"><h2>Pesquisa e acompanhamento</h2><a data-page class="module-card featured" href="?modulo=estimativa-de-producao"><strong>Estimativa de produção de sementes</strong><span>Conte plantas produtivas e grãos por espiga; compare sacos de sementes por hectare.</span></a><a data-page class="module-card " href="?modulo=pesquisa-de-producao"><strong>Pesquisa de produção</strong><span>Acompanhe ensaios, parcelas e desempenho das linhagens.</span></a><a data-page class="module-card " href="?modulo=painel-diario"><strong>Painel diário</strong><span>Consulte a última vistoria e as pendências de cada pivô.</span></a><a data-page class="module-card featured" href="?modulo=conhecimento"><strong>Conhecimento agronômico</strong><span>Consulte vetores, sintomas, monitoramento e manejo integrado do milho.</span></a><a data-page class="module-card " href="?modulo=relatorios"><strong>Relatórios</strong><span>Filtre, imprima ou exporte os registros de campo.</span></a></div></section><section id="registros" hidden>
+<div class="panel ap-quick"><h2>Registro rápido de campo</h2><p class="small">Pivô, estádio e situação em poucos toques. Produtos e doses são registrados, não recomendados automaticamente.</p>
+<div class="actions" role="group" aria-label="Tipo de registro"><button type="button" id="ap-show-monitor" aria-pressed="true">Monitoramento</button><button type="button" id="ap-show-app" class="secondary" aria-pressed="false">Aplicação</button></div>
+<div id="ap-monitor"><form data-kind="monitoramento"><div class="fields">
+<label>Campo / pivô<input name="Campo / pivô" required maxlength="160" placeholder="Ex.: PV 54"></label><label>Data da visita<input name="Data" required type="date"></label>
+<label>Técnico<input name="Técnico" required maxlength="160"></label><label>Cultura<select name="Cultura"><option>Milho semente</option><option>Soja semente</option><option>Milho</option><option>Soja</option><option>Outra</option></select></label>
+<label>Estádio fenológico<input name="Estádio fenológico" required maxlength="30" placeholder="Ex.: V6/V7"></label><label>Cultura anterior<input name="Cultura anterior" maxlength="100"></label>
+<label>Pragas<textarea name="Pragas" rows="2" maxlength="2500" placeholder="Alvo, incidência, ínstar"></textarea></label><label>Doenças<textarea name="Doenças" rows="2" maxlength="2500" placeholder="Sintomas e severidade"></textarea></label>
+<label>Plantas daninhas<textarea name="Plantas daninhas" rows="2" maxlength="2500" placeholder="Espécie e infestação"></textarea></label><label>Próxima visita (se definida)<input name="Próxima visita" type="date"></label>
+</div><label>Observações<textarea name="Observação" rows="3" maxlength="3000"></textarea></label><div class="actions"><button type="button" data-gps>Marcar GPS</button><output></output></div><button>Salvar monitoramento</button></form><p role="status"></p></div>
+<div id="ap-application" hidden><form data-kind="aplicacao"><div class="fields"><label>Campo / pivô<input name="Campo / pivô" required maxlength="160" placeholder="Ex.: PV 54"></label><label>Data do registro<input name="Data" required type="date"></label><label>Técnico<input name="Técnico" required maxlength="160"></label><label>Estádio fenológico<input name="Estádio fenológico" maxlength="30" placeholder="Ex.: V6/V7"></label>
+<label>Tipo<select name="Tipo"><option>Inseticida</option><option>Fungicida</option><option>Herbicida</option><option>Biológico</option><option>Programa misto</option><option>Outro</option></select></label><label>Situação<select name="Situação"><option>Rascunho — validar</option><option>Planejada</option><option>Realizada</option><option>Cancelada</option></select></label><label>Data prevista ou realizada<input name="Data da aplicação" type="date"></label><label>Modalidade<select name="Modalidade"><option>Via barra</option><option>Micron</option><option>Outra / a confirmar</option></select></label>
+<label>Vazão (L/ha)<input name="Vazão (L/ha)" type="number" min="0.01" step="any" inputmode="decimal"></label><label>Próxima revisão (se definida)<input name="Próxima visita" type="date"></label></div>
+<label>Produtos e doses (conferir unidade)<textarea name="Produtos" rows="4" maxlength="4000" placeholder="Um produto por linha; nome, dose/ha, unidade"></textarea></label><label>Alvos, validação e observações<textarea name="Observação" rows="4" maxlength="4000" placeholder="Alvos, bula, compatibilidade, data efetiva"></textarea></label><div class="actions"><button type="button" data-gps>Marcar GPS</button><output></output></div><button>Salvar aplicação</button></form><p role="status"></p></div></div>
+<div class="panel"><h2>Histórico por pivô</h2><label>Filtrar pivô<input id="ap-field-filter" placeholder="Nº ou nome do pivô"></label><p id="ap-record-count" class="small" role="status"></p><div id="ap-record-list"></div><p><a data-page href="?modulo=relatorios">Abrir relatórios completos e exportar CSV</a></p></div></section>
+<section id="backup" hidden class="panel"><h2>Proteja seus dados locais</h2><p>Exporte os dados salvos deste aparelho em um arquivo JSON. Guarde o arquivo em um local privado e restaure no mesmo AgroPlan em outro aparelho.</p><p class="small">Inclui planejamento, linhagens, qualidade de plantio, calendário, registros de campo, florescimento e pesquisa. Não inclui formulários ainda não salvos, estimativas da sessão ou dados da área da equipe.</p><p id="ap-backup-count" role="status"></p><button id="ap-backup-export" type="button">Baixar backup completo</button><hr><h3>Restaurar ou importar registros</h3><p class="small">O arquivo será conferido antes de salvar. Registros existentes serão preservados; conflitos ficam fora da importação. Se precisar restaurar uma cópia exata, use um aparelho ou perfil de navegador vazio. Feche outras abas do AgroPlan antes da restauração.</p><label>Arquivo de backup (.json)<input id="ap-backup-file" type="file" accept=".json,application/json"></label><p id="ap-backup-status" role="status" aria-live="polite"></p><button id="ap-backup-import" type="button" disabled>Importar registros novos</button></section>
+<div id="planejar" class="layout"><section><div class="panel"><h2>Dados do plantio</h2><div class="fields"><div><label for="fazenda">Fazenda / pivô</label><input id="fazenda" placeholder="Ex.: Fazenda A, pivô 04"></div><div><label for="area">Área total (hectares)</label><input id="area" type="number" min="0.01" step="any" value="71"></div><div><label for="linF">Linhas de fêmea</label><input id="linF" type="number" min="1" step="1" value="5"></div><div><label for="linM">Linhas de macho</label><input id="linM" type="number" min="1" step="1" value="2"></div><div><label for="codF">Código da linhagem fêmea</label><input id="codF" placeholder="Ex.: F001"></div><div><label for="codM">Código da linhagem macho</label><input id="codM" placeholder="Ex.: M001"></div></div>
 <h3>Espaçamentos editáveis (centímetros)</h3><div class="fields three"><div><label for="ff">Fêmea ↔ Fêmea</label><input id="ff" type="number" min="1" step="any" value="50"></div><div><label for="fm">Macho ↔ Fêmea</label><input id="fm" type="number" min="1" step="any" value="70"></div><div><label for="mm">Macho ↔ Macho</label><input id="mm" type="number" min="1" step="any" value="50"></div></div>
 <p class="small">Arranjo repetido conforme as quantidades de linhas informadas, com 2 transições entre macho e fêmea por conjunto, incluindo a passagem para o conjunto seguinte.</p>
 <h3>Meta de população por material</h3><div class="fields"><div><label for="popF">Fêmea (plantas/ha equivalente)</label><input id="popF" type="number" min="1" step="any" value="82000"></div><div><label for="popM">Macho (plantas/ha equivalente)</label><input id="popM" type="number" min="1" step="any" value="85000"></div><div><label for="estF">Estabelecimento esperado fêmea (%)</label><input id="estF" type="number" min="1" max="100" step="any" value="100"></div><div><label for="estM">Estabelecimento esperado macho (%)</label><input id="estM" type="number" min="1" max="100" step="any" value="100"></div><div><label for="densidade">Ajuste da densidade de semeadura (%)</label><input id="densidade" type="number" min="-99" step="any" value="0"></div><div><label for="extra">Reserva para compra (%)</label><input id="extra" type="number" min="0" step="any" value="0"></div><div><label for="saco">Sementes por saco</label><input id="saco" type="number" min="1" step="1" value="60000"></div></div>
@@ -137,7 +155,7 @@ body #flores.panel{padding:0;background:transparent;border:0}
 <nav class="tabs" id="tr-nav" aria-label="Etapas da pesquisa"></nav>
 <div id="tr-view"></div>
 </div>
-<details><summary>Avaliação avulsa por tratamento</summary><form data-kind="pesquisa"><div class="fields"><label>Campo / pivô<input name="Campo / pivô" required maxlength="160"></label><label>Data<input name="Data" required type="date"></label><label>Técnico<input name="Técnico" required maxlength="160"></label><label>Ensaio<input name="Ensaio" required maxlength="160"></label><label>Material<input name="Material" required maxlength="160"></label><label>Tratamento<input name="Tratamento" required maxlength="160"></label><label>Repetição<input name="Repetição" required type="number" min="1" step="1"></label><label>Parcela<input name="Parcela" required maxlength="160"></label><label>Avaliação / época<input name="Avaliação / época" required maxlength="160"></label><label>Variável<select name="Variável"><option>Altura (cm)</option><option>Emergência (%)</option><option>Controle (%)</option><option>Grãos por espiga (nº médio)</option><option>Produtividade (kg/ha)</option></select></label><label>Valor observado<input name="Valor observado" required type="number" min="0" step="any"></label><label>Observação<input name="Observação"  maxlength="160"></label></div><div class="actions"><button type="button" data-gps>Marcar GPS</button><output></output></div><button>Registrar pesquisa de produção</button></form><p role="status"></p></details></section><section class="panel" id="diario"><div class="fields"><label>Até a data<input id="daily-date" type="date"></label><label>Fazenda / pivô<input id="daily-pivo"></label></div><button id="daily-refresh">Atualizar inspeções</button><div id="daily-output"></div></section><section id="relatorio" class="panel"><div class="fields"><label>Módulo<select name="Módulo"><option>Todos</option><option>Qualidade do plantio</option><option>Planejamento</option><option>Florescimento</option><option>Despendoamento</option><option>Pesquisa de produção</option></select></label><label>Filtrar campo<input name="Filtrar campo"  maxlength="160"></label><label>Dia<input name="Dia"  type="date"></label></div><div class="actions"><button id="refresh">Atualizar histórico</button><button id="csv">Exportar CSV</button><button id="pdf">Imprimir / PDF</button></div><p id="status" role="status"></p><div id="resumo"></div><div id="historico"></div></section>
+<details><summary>Avaliação avulsa por tratamento</summary><form data-kind="pesquisa"><div class="fields"><label>Campo / pivô<input name="Campo / pivô" required maxlength="160"></label><label>Data<input name="Data" required type="date"></label><label>Técnico<input name="Técnico" required maxlength="160"></label><label>Ensaio<input name="Ensaio" required maxlength="160"></label><label>Material<input name="Material" required maxlength="160"></label><label>Tratamento<input name="Tratamento" required maxlength="160"></label><label>Repetição<input name="Repetição" required type="number" min="1" step="1"></label><label>Parcela<input name="Parcela" required maxlength="160"></label><label>Avaliação / época<input name="Avaliação / época" required maxlength="160"></label><label>Variável<select name="Variável"><option>Altura (cm)</option><option>Emergência (%)</option><option>Controle (%)</option><option>Grãos por espiga (nº médio)</option><option>Produtividade (kg/ha)</option></select></label><label>Valor observado<input name="Valor observado" required type="number" min="0" step="any"></label><label>Observação<input name="Observação"  maxlength="160"></label></div><div class="actions"><button type="button" data-gps>Marcar GPS</button><output></output></div><button>Registrar pesquisa de produção</button></form><p role="status"></p></details></section><section class="panel" id="diario"><div class="fields"><label>Até a data<input id="daily-date" type="date"></label><label>Fazenda / pivô<input id="daily-pivo"></label></div><button id="daily-refresh">Atualizar inspeções</button><div id="daily-output"></div></section><section id="relatorio" class="panel"><div class="fields"><label>Módulo<select name="Módulo"><option>Todos</option><option>Qualidade do plantio</option><option>Planejamento</option><option>Florescimento</option><option>Despendoamento</option><option>Pesquisa de produção</option><option>Monitoramento</option><option>Aplicação</option></select></label><label>Filtrar campo<input name="Filtrar campo"  maxlength="160"></label><label>Dia<input name="Dia"  type="date"></label></div><div class="actions"><button id="refresh">Atualizar histórico</button><button id="csv">Exportar CSV</button><button id="pdf">Imprimir / PDF</button></div><p id="status" role="status"></p><div id="resumo"></div><div id="historico"></div></section>
 <section id="conhecimento" class="panel" hidden aria-label="Base de conhecimento agronômico">
 <style>
 #conhecimento .kb-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -308,12 +326,12 @@ const fieldBook=(()=>{
  return {save,list};
 })();
 
-const titles = {avaliacoes:'Qualidade do plantio',planejar:'Planejamento', flores:'Florescimento', desp:'Despendoamento', pesquisa:'Pesquisa de produção'};
+const titles = {monitoramento:'Monitoramento',aplicacao:'Aplicação',avaliacoes:'Qualidade do plantio',planejar:'Planejamento', flores:'Florescimento', desp:'Despendoamento', pesquisa:'Pesquisa de produção'};
 const el=id=>document.getElementById(id);
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
 const fmt=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:2});
 const sections=[...document.querySelectorAll('main > section, #planejar')];
-const pages = {conhecimento:['conhecimento','Conhecimento agronômico'],estimativa:['estimativa-de-producao','Estimativa de produção de sementes'],ferramentas:['ferramentas','Ferramentas do Agrônomo'],"planejar": ["planejamento", "Planejamento"], "linhagens": ["linhagens", "Linhagens"], "agenda": ["calendario", "Calendário"], "avaliacoes": ["qualidade-do-plantio", "Qualidade do plantio"], "flores": ["florescimento", "Florescimento"], "desp": ["despendoamento", "Despendoamento"], "pesquisa": ["pesquisa-de-producao", "Pesquisa de produção"], "diario": ["painel-diario", "Painel diário"], "relatorio": ["relatorios", "Relatórios"]};
+const pages = {registros:['registros','Registros e aplicações'],backup:['backup','Backup e restauração'],conhecimento:['conhecimento','Conhecimento agronômico'],estimativa:['estimativa-de-producao','Estimativa de produção de sementes'],ferramentas:['ferramentas','Ferramentas do Agrônomo'],"planejar": ["planejamento", "Planejamento"], "linhagens": ["linhagens", "Linhagens"], "agenda": ["calendario", "Calendário"], "avaliacoes": ["qualidade-do-plantio", "Qualidade do plantio"], "flores": ["florescimento", "Florescimento"], "desp": ["despendoamento", "Despendoamento"], "pesquisa": ["pesquisa-de-producao", "Pesquisa de produção"], "diario": ["painel-diario", "Painel diário"], "relatorio": ["relatorios", "Relatórios"]};
 function currentModule(){
  const url=new URL(location.href);
  const legacy=url.hash.slice(1);
@@ -384,7 +402,8 @@ document.querySelectorAll('form[data-kind]').forEach(form=>{
     if(total && [...form.querySelectorAll('[step="1"][min="0"]')].some(x=>Number(x.value)>total)){status.textContent='A contagem por categoria deve caber na amostra.';return}
     if(v['Variável']?.includes('%') && Number(v['Valor observado'])>100){status.textContent='O percentual deve estar entre 0 e 100.';return}
     if(coords)v.GPS=coords.join(', ');
-    if(await send(form.dataset.kind,v)){form.reset();form.elements.Data.value=today();coords=null;form.querySelector('output').value=''}
+    if(form.dataset.kind==='aplicacao'&&v.Situação==='Realizada'&&!v['Data da aplicação']){status.textContent='Informe a data efetiva da aplicação.';return}
+   if(await send(form.dataset.kind,v)){const keep=form.querySelector('[data-keep]')?.checked;form.reset();form.elements.Data.value=today();if(keep){form.querySelector('[data-keep]').checked=true;form.elements['Campo / pivô'].value=v['Campo / pivô'];form.elements['Técnico'].value=v['Técnico'];}coords=null;form.querySelector('output').value='';window.dispatchEvent(new Event('agroplan:registro-salvo'));}
   }
 });
 const planButton=el('registroPlano'), planStatus=document.createElement('p');planStatus.setAttribute('role','status');planButton.parentElement.after(planStatus);
@@ -1604,5 +1623,143 @@ $('fl-date').value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toI
 if(trials.length)selected=trials[0].id;
 if(storageOK)render();
 })();
+</script><script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const format='agroplan-local-backup';
+const known=new Set(['agroplan_v2_plans','agroplan_v3_mat','agroplan_v3_aval','agroplan_v3_task','agroplan_v4_registros','agroplan_flowering_v1']);
+const research=k=>/^agroplan_research_[^/]+\/[\w:.-]+$/.test(k);
+const allowed=k=>known.has(k)||research(k);
+const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+const str=v=>typeof v==='string';
+const validRecord=r=>object(r)&&str(r.id)&&str(r.tipo)&&str(r.campo)&&str(r.dia)&&object(r.dados);
+function valid(k,v){
+ if(research(k))return object(v)&&str(v.ensaio)&&str(v.chave)&&k==='agroplan_research_'+v.ensaio+'/'+v.chave&&Number.isInteger(v.versao)&&object(v.dados);
+ if(!Array.isArray(v)||!v.every(object))return false;
+ if(k==='agroplan_v4_registros')return v.every(validRecord);
+ if(k==='agroplan_flowering_v1')return v.every(t=>str(t.id)&&str(t.name)&&str(t.field)&&Array.isArray(t.lines)&&Array.isArray(t.counts)&&Array.isArray(t.audit)&&t.lines.every(l=>object(l)&&str(l.id)&&str(l.gen)&&str(l.plant)&&['F','M'].includes(l.role))&&t.counts.every(c=>object(c)&&str(c.id)&&str(c.lineId)&&str(c.date))&&t.audit.every(object));
+ if(k==='agroplan_v3_mat')return v.every(r=>str(r.codigo)&&str(r.tipo));
+ if(k==='agroplan_v3_task')return v.every(r=>str(r.data)&&str(r.area)&&str(r.tipo));
+ if(k==='agroplan_v3_aval')return v.every(r=>str(r.data)&&str(r.pivo)&&[r.falhas,r.duplas].every(n=>n==null||typeof n==='number'));
+ if(k==='agroplan_v2_plans')return v.every(r=>object(r.data)&&object(r.result)&&str(r.date));
+ return false;
+}
+function snapshot(){
+ const entries=[];
+ for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(allowed(key))entries.push({key,value:localStorage.getItem(key)})}
+ return entries.sort((a,b)=>a.key.localeCompare(b.key));
+}
+function payload(entries){return {format,version:1,createdAt:new Date().toISOString(),entries}}
+function download(file,name){
+ const url=URL.createObjectURL(new Blob([JSON.stringify(file,null,2)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+const count=(k,v)=>Array.isArray(v)?v.length:1;
+function decode(entries){
+ if(!Array.isArray(entries))throw Error('Lista de registros inválida.');
+ const seen=new Set(),data=new Map();
+ for(const item of entries){
+  if(!object(item)||!str(item.key)||!allowed(item.key)||!str(item.value)||seen.has(item.key))throw Error('Arquivo contém dados desconhecidos ou repetidos.');
+  seen.add(item.key);let v;try{v=JSON.parse(item.value)}catch{throw Error('Dados inválidos em '+item.key)}
+  if(!valid(item.key,v))throw Error('Formato de dados inválido ou não suportado em '+item.key+'. Nenhum registro foi alterado.');
+  data.set(item.key,{raw:item.value,value:v});
+ }
+ return data;
+}
+function canonical(v){
+ if(Array.isArray(v))return '['+v.map(canonical).join(',')+']';
+ if(object(v))return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}';
+ return JSON.stringify(v);
+}
+function identity(k,r){
+ if(k==='agroplan_v4_registros'||k==='agroplan_flowering_v1')return 'id:'+r.id;
+ if(k==='agroplan_v3_mat')return 'material:'+r.codigo.toLowerCase()+'|'+r.tipo;
+ return 'conteudo:'+canonical(r);
+}
+function buildPlan(incoming){
+ const currentEntries=snapshot(),current=decode(currentEntries),writes=[];
+ let added=0,duplicates=0,conflicts=0;
+ // If a research trial's layout/version differs, do not merge its dependent records.
+ const blocked=new Set();
+ for(const [k,n] of incoming)if(research(k)&&n.value.chave==='ensaio'&&current.has(k)&&canonical(current.get(k).value)!==canonical(n.value))blocked.add(n.value.ensaio);
+ for(const [key,n] of incoming){
+  const old=current.get(key);
+  if(research(key)&&blocked.has(n.value.ensaio)){conflicts++;continue}
+  if(!old){writes.push({key,before:null,after:n.raw});added+=count(key,n.value);continue}
+  if(research(key)){if(canonical(old.value)===canonical(n.value))duplicates++;else conflicts++;continue}
+  const merged=old.value.slice(),index=new Map();
+  for(const row of old.value){const id=identity(key,row);if(!index.has(id))index.set(id,[]);index.get(id).push(row)}
+  const seen=new Map();
+  for(const row of n.value){
+   const id=identity(key,row),matches=index.get(id)||[],num=seen.get(id)||0;seen.set(id,num+1);
+   if(id.startsWith('conteudo:')){if(num<matches.length){duplicates++;continue}merged.push(row);added++;continue}
+   if(matches.length){if(matches.some(x=>canonical(x)===canonical(row)))duplicates++;else conflicts++;continue}
+   merged.push(row);index.set(id,[row]);added++;
+  }
+  if(merged.length!==old.value.length)writes.push({key,before:old.raw,after:JSON.stringify(merged)});
+ }
+ return {writes,added,duplicates,conflicts,baseline:canonical(currentEntries)};
+}
+let candidate=null,preview=null;
+function summary(p){return p.added+' novo(s) • '+p.duplicates+' já existente(s) • '+p.conflicts+' conflito(s) preservado(s) no aparelho.'}
+function updateCount(){try{const entries=snapshot();let total=0;for(const {key,value} of entries){try{total+=count(key,JSON.parse(value))}catch{total++}}$('ap-backup-count').textContent=total+' registro(s) ou item(ns) salvo(s) em '+entries.length+' conjuntos locais.'}catch{$('ap-backup-count').textContent='Armazenamento indisponível.'}}
+$('ap-backup-export').onclick=()=>{try{const entries=snapshot();download(payload(entries),'AgroPlan-backup-'+new Date().toISOString().slice(0,10)+'.json');$('ap-backup-status').textContent='Backup gerado. Guarde o arquivo em local privado.'}catch(e){$('ap-backup-status').textContent='Não foi possível gerar o backup: '+e.message}};
+$('ap-backup-file').onchange=async e=>{
+ candidate=preview=null;$('ap-backup-import').disabled=true;const f=e.target.files?.[0];if(!f)return;
+ try{
+  if(f.size>25*1024*1024)throw Error('Arquivo maior que 25 MB.');
+  const doc=JSON.parse(await f.text());if(!object(doc)||doc.format!==format||doc.version!==1)throw Error('Selecione um backup AgroPlan compatível.');
+  candidate=decode(doc.entries);preview=buildPlan(candidate);$('ap-backup-status').textContent='Prévia: '+summary(preview);$('ap-backup-import').disabled=!preview.writes.length;
+ }catch(err){candidate=preview=null;$('ap-backup-status').textContent='Importação interrompida: '+err.message}
+};
+$('ap-backup-import').onclick=()=>{
+ if(!candidate||!preview)return;
+ const out=$('ap-backup-status');let plan;
+ try{plan=buildPlan(candidate);if(plan.baseline!==preview.baseline){preview=plan;out.textContent='Os dados locais mudaram. Confira a nova prévia: '+summary(plan);$('ap-backup-import').disabled=!plan.writes.length;return}
+  if(!plan.writes.length)return;
+  if(!confirm('Importar '+plan.added+' registro(s) novo(s)? Os dados atuais serão mantidos e '+plan.conflicts+' conflito(s) não serão importados.'))return;
+  const done=[];
+  try{for(const w of plan.writes){if(localStorage.getItem(w.key)!==w.before)throw Error('Outra aba alterou os dados.');localStorage.setItem(w.key,w.after);done.push(w)}}
+  catch(e){for(const w of done.reverse()){if(localStorage.getItem(w.key)===w.after){if(w.before===null)localStorage.removeItem(w.key);else localStorage.setItem(w.key,w.before)}}throw e}
+  candidate=preview=null;$('ap-backup-import').disabled=true;out.textContent='Importação concluída. '+summary(plan);updateCount();alert('Importação concluída. '+summary(plan)+' A página será recarregada para exibir os registros.');location.reload();
+ }catch(err){out.textContent='Não foi possível importar: '+err.message+'. Nenhum dado foi substituído pelo arquivo.'}
+};
+function selectForm(app){
+ $('ap-monitor').hidden=app;$('ap-application').hidden=!app;
+ $('ap-show-monitor').setAttribute('aria-pressed',String(!app));$('ap-show-app').setAttribute('aria-pressed',String(app));
+ $('ap-show-monitor').classList.toggle('secondary',app);$('ap-show-app').classList.toggle('secondary',!app);
+}
+$('ap-show-monitor').onclick=()=>selectForm(false);$('ap-show-app').onclick=()=>selectForm(true);
+function localRecords(){try{const rows=JSON.parse(localStorage.getItem('agroplan_v4_registros')||'[]');return Array.isArray(rows)?rows.filter(validRecord):[]}catch{return[]}}
+function el(tag,text){const x=document.createElement(tag);x.textContent=text;return x}
+function showRecords(){
+ const box=$('ap-record-list'),term=$('ap-field-filter').value.trim().toLowerCase();
+ const rows=localRecords().filter(r=>['monitoramento','aplicacao'].includes(r.tipo)&&r.campo.toLowerCase().includes(term)).sort((a,b)=>b.dia.localeCompare(a.dia));
+ box.replaceChildren();$('ap-record-count').textContent=rows.length+' registro(s) no filtro.';
+ for(const r of rows){
+  const d=document.createElement('details');d.className='ap-record';d.append(el('summary',[r.campo,r.dia,r.tipo==='monitoramento'?'Monitoramento':'Aplicação',r.dados.Situação].filter(Boolean).join(' · ')));
+  for(const [key,value] of Object.entries(r.dados))if(value!==''&&key!=='Instante')d.append(el('p',key+': '+value));
+  box.append(d);
+ }
+ if(!rows.length)box.append(el('p','Nenhum registro ainda. Lance uma visita ou importe seu histórico.'));
+}
+$('ap-field-filter').oninput=showRecords;
+// Opt in to retaining the context while recording multiple visits/applications.
+for(const form of document.querySelectorAll('form[data-kind]')){
+ const label=document.createElement('label');label.className='ap-keep';
+ const check=document.createElement('input');check.type='checkbox';check.dataset.keep='';
+ label.append(check,document.createTextNode('Manter pivô e técnico no próximo lançamento'));
+ form.querySelector('button:not([type])').before(label);
+ const reuse=el('button','Usar último pivô e técnico');reuse.type='button';reuse.className='secondary';
+ label.before(reuse);reuse.onclick=()=>{const previous=localRecords().find(r=>r.campo&&r.dados.Técnico);if(!previous){alert('Nenhum registro anterior com pivô e técnico.');return}
+  const field=form.elements['Campo / pivô'],tech=form.elements['Técnico'];if((field.value&&field.value!==previous.campo)||(tech.value&&tech.value!==previous.dados.Técnico)){if(!confirm('Substituir o pivô e técnico pelos dados do último registro?'))return}
+  field.value=previous.campo;tech.value=previous.dados.Técnico;};
+}
+window.addEventListener('agroplan:registro-salvo',()=>{showRecords();updateCount()});
+window.addEventListener('agroplan:pagina',()=>{if(!$('registros').hidden)showRecords();if(!$('backup').hidden)updateCount()});
+showRecords();updateCount();
+})();
+
 </script></body></html>
 
