@@ -11,9 +11,11 @@ body .panel,#trial-app .stats div{background:var(--surface);color:var(--ink);bor
 @media print{:root{color-scheme:light}.mast,.pagehead .home-link,#book-bar,.homegroups{display:none!important}body,main,.panel,.stat,.total,.hint,#trial-app .stats div,body .panel,input,select,textarea{background:white!important;color:black!important}body :is(h1,h2,h3,span,strong,label,em,p,th,td,summary){color:black!important}.pagehead{padding:0 0 10px}}
 </style><style>.quicktools{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}.quicktools a{background:#304439;padding:9px 13px;border-radius:7px}#toolChoice{margin-bottom:16px}#cvDetails,#avaliacoes details{margin:15px 0}#toolResult .stat strong{overflow-wrap:anywhere}#avaliacoes h2{margin-top:14px}@media print{.quicktools,#avaliacoes>a,#teamCvStatus{display:none}}</style><style>@media print{body.ep-print-result main>:not(#estimativa),body.ep-print-result #estimativa>:not(#epHeadline):not(#epStatus):not(#epResults):not(h2){display:none!important}body.ep-print-result .stat{break-inside:avoid}body.ep-print-result .stat strong{font-size:18px}body.ep-print-result .stat{padding:6px}}</style><style>
 .ap-quick textarea{width:100%;min-width:0;padding:10px;border:1px solid #bbcfbf;border-radius:9px;font:inherit;resize:vertical;background:#fff;color:#152f21}.ap-quick .fields{margin-bottom:12px}.ap-quick [role=group]{margin:12px 0 18px}.ap-quick [role=group] button{flex:1}.ap-quick [aria-pressed=true]{outline:2px solid #7ccea1;outline-offset:2px}.ap-keep{display:flex;align-items:center;gap:8px;margin:12px 0}.ap-keep input{width:20px;height:20px;flex:none}.ap-record{padding:10px 12px;margin:8px 0;border:1px solid #d6e4d8;border-radius:10px;overflow-wrap:anywhere}.ap-record summary{cursor:pointer;font-weight:650}.ap-record p{white-space:pre-wrap;margin:7px 0}.ap-record .small{font-weight:500}#backup hr{border:0;border-top:1px solid #a5bdb1;margin:22px 0}#ap-backup-status{white-space:pre-line;overflow-wrap:anywhere}#ap-backup-import:disabled{opacity:.55}@media(max-width:600px){.ap-quick input,.ap-quick select,.ap-quick textarea{font-size:16px}.ap-quick .fields{gap:10px}.ap-quick button,#backup button{min-height:44px}.ap-quick [role=group]{display:flex}.ap-record{padding:12px}}
+</style><style>
+.arc-shortcut{display:inline-block;padding:9px 12px;border:1px solid #609b72;border-radius:8px;text-decoration:none;font-weight:650;color:inherit}.ap-archive input,.ap-archive select{min-width:0}.arc-table{max-height:62vh;overflow:auto;border:1px solid #53655a;border-radius:8px;margin:12px 0}.arc-table table{min-width:max-content;border-collapse:collapse;font-size:.86rem}.arc-table th,.arc-table td{max-width:340px;white-space:pre-wrap;overflow-wrap:anywhere;padding:8px 12px;text-align:left}.arc-table th{position:sticky;top:0;background:#203f32;color:#fff;z-index:1}.arc-pager{align-items:center;justify-content:center}.arc-legend{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.arc-legend label{display:flex;align-items:center;gap:6px;padding:7px;border:1px solid #647b6a;border-radius:9px;color:inherit;font-weight:600;font-size:.8rem}.arc-legend input{width:18px;height:18px;margin:0}.arc-plot{background:#171e1b;border-radius:8px;overflow:hidden}.arc-plot svg{width:100%;display:block;height:auto}.arc-tooltip{padding:12px;background:#203f32;color:#f0f7f1;border-radius:9px;margin:10px 0;overflow-wrap:anywhere}.arc-tooltip p{margin:5px 0;font-size:.85rem}.arc-tooltip h4{margin:0 0 8px}.arc-plot [tabindex]{cursor:pointer}.arc-plot [tabindex]:focus{outline:2px solid #fff}@media(max-width:680px){.ap-archive input,.ap-archive select{font-size:16px}.arc-legend{display:grid;grid-template-columns:1fr 1fr}.arc-legend label{overflow-wrap:anywhere}.arc-table th,.arc-table td{padding:8px;max-width:200px}.arc-pager button{min-height:44px}.arc-tooltip p{font-size:.8rem}}@media print{#arquivo .ap-archive:first-child,#arquivo .actions,#arquivo .fields,#arquivo .arc-legend,#arquivo #arc-date{display:none!important}#arquivo .arc-table{max-height:none;overflow:visible}#arquivo .arc-table table{min-width:0;width:100%}#arquivo .arc-table th,#arquivo .arc-table td{font-size:8pt;max-width:none;padding:3px}}
 </style></head><body>
 <header><div class="mast"><a class="brand" data-page href="?"><i class="brandmark" aria-hidden="true"></i>AgroPlan</a><a class="home-link" id="to-home" data-page href="?">Todos os módulos</a></div></header>
-<main><aside hidden id="book-bar"><span id="book-state" role="status"></span> <button class="secondary" id="book-sync">Sincronizar</button> <button class="secondary" id="book-backup">Exportar pendências</button></aside><aside class="context">Modo neste aparelho · <a href="https://agroplan-equipe-unai.beneficialterrapin.chatgpt.site">Entrar na área da equipe</a></aside><div class="pagehead"><h1 tabindex="-1" id="page-title">Módulos de campo</h1></div><section id="inicio" class="homegroups" aria-label="Módulos do AgroPlan"><div class="module-group"><h2>Preparo da safra</h2><a data-page class="module-card" href="?modulo=ferramentas"><strong>Ferramentas do Agrônomo</strong><span>Calculadoras de semeadura, fertilidade, irrigação, operações e colheita.</span></a><a data-page class="module-card featured" href="?modulo=planejamento"><strong>Planejamento</strong><span>Calcule população, sementes por metro e sacos para o plantio.</span></a><a data-page class="module-card " href="?modulo=linhagens"><strong>Linhagens</strong><span>Cadastre materiais e consulte germinação e vigor.</span></a><a data-page class="module-card " href="?modulo=calendario"><strong>Calendário</strong><span>Organize as atividades por data e pivô.</span></a></div><div class="module-group"><h2>Avaliações de campo</h2><a data-page class="module-card " href="?modulo=qualidade-do-plantio"><strong>Qualidade do plantio</strong><span>Confira espaçamentos, CV, falhas e duplas.</span></a><a data-page class="module-card " href="?modulo=florescimento"><strong>Florescimento</strong><span>Registre a liberação de pólen e a receptividade dos estigmas.</span></a><a data-page class="module-card " href="?modulo=despendoamento"><strong>Despendoamento</strong><span>Registre ocorrências e agende reinspeções.</span></a></div><div class="module-group"><h2>Manejo e acompanhamento</h2><a data-page class="module-card featured" href="?modulo=registros"><strong>Registros e aplicações</strong><span>Registre monitoramentos, programe aplicações e acompanhe por pivô.</span></a><a data-page class="module-card" href="?modulo=backup"><strong>Backup e restauração</strong><span>Salve seus dados locais e recupere registros em outro aparelho.</span></a></div><div class="module-group"><h2>Pesquisa e acompanhamento</h2><a data-page class="module-card featured" href="?modulo=estimativa-de-producao"><strong>Estimativa de produção de sementes</strong><span>Conte plantas produtivas e grãos por espiga; compare sacos de sementes por hectare.</span></a><a data-page class="module-card " href="?modulo=pesquisa-de-producao"><strong>Pesquisa de produção</strong><span>Acompanhe ensaios, parcelas e desempenho das linhagens.</span></a><a data-page class="module-card " href="?modulo=painel-diario"><strong>Painel diário</strong><span>Consulte a última vistoria e as pendências de cada pivô.</span></a><a data-page class="module-card featured" href="?modulo=conhecimento"><strong>Conhecimento agronômico</strong><span>Consulte vetores, sintomas, monitoramento e manejo integrado do milho.</span></a><a data-page class="module-card " href="?modulo=relatorios"><strong>Relatórios</strong><span>Filtre, imprima ou exporte os registros de campo.</span></a></div></section><section id="registros" hidden>
+<main><aside hidden id="book-bar"><span id="book-state" role="status"></span> <button class="secondary" id="book-sync">Sincronizar</button> <button class="secondary" id="book-backup">Exportar pendências</button></aside><aside class="context">Modo neste aparelho · <a href="https://agroplan-equipe-unai.beneficialterrapin.chatgpt.site">Entrar na área da equipe</a></aside><div class="pagehead"><h1 tabindex="-1" id="page-title">Módulos de campo</h1></div><section id="inicio" class="homegroups" aria-label="Módulos do AgroPlan"><div class="module-group"><h2>Preparo da safra</h2><a data-page class="module-card" href="?modulo=ferramentas"><strong>Ferramentas do Agrônomo</strong><span>Calculadoras de semeadura, fertilidade, irrigação, operações e colheita.</span></a><a data-page class="module-card featured" href="?modulo=planejamento"><strong>Planejamento</strong><span>Calcule população, sementes por metro e sacos para o plantio.</span></a><a data-page class="module-card " href="?modulo=linhagens"><strong>Linhagens</strong><span>Cadastre materiais e consulte germinação e vigor.</span></a><a data-page class="module-card " href="?modulo=calendario"><strong>Calendário</strong><span>Organize as atividades por data e pivô.</span></a></div><div class="module-group"><h2>Avaliações de campo</h2><a data-page class="module-card " href="?modulo=qualidade-do-plantio"><strong>Qualidade do plantio</strong><span>Confira espaçamentos, CV, falhas e duplas.</span></a><a data-page class="module-card " href="?modulo=florescimento"><strong>Florescimento</strong><span>Registre a liberação de pólen e a receptividade dos estigmas.</span></a><a data-page class="module-card " href="?modulo=despendoamento"><strong>Despendoamento</strong><span>Registre ocorrências e agende reinspeções.</span></a></div><div class="module-group"><h2>Manejo e acompanhamento</h2><a data-page class="module-card featured" href="?modulo=registros"><strong>Registros e aplicações</strong><span>Registre monitoramentos, programe aplicações e acompanhe por pivô.</span></a><a data-page class="module-card featured" href="?modulo=historico-tecnico"><strong>Histórico técnico e planilhas</strong><span>Importe avaliações de florescimento, parcelas, croquis e despendoamento.</span></a><a data-page class="module-card" href="?modulo=backup"><strong>Backup e restauração</strong><span>Salve seus dados locais e recupere registros em outro aparelho.</span></a></div><div class="module-group"><h2>Pesquisa e acompanhamento</h2><a data-page class="module-card featured" href="?modulo=estimativa-de-producao"><strong>Estimativa de produção de sementes</strong><span>Conte plantas produtivas e grãos por espiga; compare sacos de sementes por hectare.</span></a><a data-page class="module-card " href="?modulo=pesquisa-de-producao"><strong>Pesquisa de produção</strong><span>Acompanhe ensaios, parcelas e desempenho das linhagens.</span></a><a data-page class="module-card " href="?modulo=painel-diario"><strong>Painel diário</strong><span>Consulte a última vistoria e as pendências de cada pivô.</span></a><a data-page class="module-card featured" href="?modulo=conhecimento"><strong>Conhecimento agronômico</strong><span>Consulte vetores, sintomas, monitoramento e manejo integrado do milho.</span></a><a data-page class="module-card " href="?modulo=relatorios"><strong>Relatórios</strong><span>Filtre, imprima ou exporte os registros de campo.</span></a></div></section><section id="registros" hidden>
 <div class="panel ap-quick"><h2>Registro rápido de campo</h2><p class="small">Pivô, estádio e situação em poucos toques. Produtos e doses são registrados, não recomendados automaticamente.</p>
 <div class="actions" role="group" aria-label="Tipo de registro"><button type="button" id="ap-show-monitor" aria-pressed="true">Monitoramento</button><button type="button" id="ap-show-app" class="secondary" aria-pressed="false">Aplicação</button></div>
 <div id="ap-monitor"><form data-kind="monitoramento"><div class="fields">
@@ -28,7 +30,13 @@ body .panel,#trial-app .stats div{background:var(--surface);color:var(--ink);bor
 <label>Vazão (L/ha)<input name="Vazão (L/ha)" type="number" min="0.01" step="any" inputmode="decimal"></label><label>Próxima revisão (se definida)<input name="Próxima visita" type="date"></label></div>
 <label>Produtos e doses (conferir unidade)<textarea name="Produtos" rows="4" maxlength="4000" placeholder="Um produto por linha; nome, dose/ha, unidade"></textarea></label><label>Alvos, validação e observações<textarea name="Observação" rows="4" maxlength="4000" placeholder="Alvos, bula, compatibilidade, data efetiva"></textarea></label><div class="actions"><button type="button" data-gps>Marcar GPS</button><output></output></div><button>Salvar aplicação</button></form><p role="status"></p></div></div>
 <div class="panel"><h2>Histórico por pivô</h2><label>Filtrar pivô<input id="ap-field-filter" placeholder="Nº ou nome do pivô"></label><p id="ap-record-count" class="small" role="status"></p><div id="ap-record-list"></div><p><a data-page href="?modulo=relatorios">Abrir relatórios completos e exportar CSV</a></p></div></section>
-<section id="backup" hidden class="panel"><h2>Proteja seus dados locais</h2><p>Exporte os dados salvos deste aparelho em um arquivo JSON. Guarde o arquivo em um local privado e restaure no mesmo AgroPlan em outro aparelho.</p><p class="small">Inclui planejamento, linhagens, qualidade de plantio, calendário, registros de campo, florescimento e pesquisa. Não inclui formulários ainda não salvos, estimativas da sessão ou dados da área da equipe.</p><p id="ap-backup-count" role="status"></p><button id="ap-backup-export" type="button">Baixar backup completo</button><hr><h3>Restaurar ou importar registros</h3><p class="small">O arquivo será conferido antes de salvar. Registros existentes serão preservados; conflitos ficam fora da importação. Se precisar restaurar uma cópia exata, use um aparelho ou perfil de navegador vazio. Feche outras abas do AgroPlan antes da restauração.</p><label>Arquivo de backup (.json)<input id="ap-backup-file" type="file" accept=".json,application/json"></label><p id="ap-backup-status" role="status" aria-live="polite"></p><button id="ap-backup-import" type="button" disabled>Importar registros novos</button></section>
+<section id="arquivo" hidden>
+<div class="panel ap-archive"><h2>Base técnica de campo</h2><p class="small">Importe planilhas Excel no próprio aparelho. O histórico original fica separado dos lançamentos atuais, sem converter contagens em porcentagens sem conhecer a amostra.</p><label>Selecionar planilhas (.xlsx)<input id="arc-files" type="file" accept=".xlsx" multiple></label><p id="arc-status" role="status">Nenhum arquivo selecionado.</p><button id="arc-import" type="button" disabled>Importar planilhas selecionadas</button><p class="small">Arquivos idênticos não são duplicados. A importação não envia dados ao servidor. Também é possível importar o histórico preparado em <a data-page href="?modulo=backup">Backup e restauração</a>.</p></div>
+<div class="panel ap-archive"><h2>Consultar registros</h2><div class="fields"><label>Categoria<select id="arc-category"><option value="">Todas</option><option value="florescimento">Florescimento</option><option value="parcelas">Parcelas e genótipos</option><option value="pesquisa">Caderno de pesquisa</option><option value="despendoamento">Despendoamento</option></select></label><label>Arquivo<select id="arc-dataset"></select></label><label>Aba<select id="arc-sheet"></select></label><label>Pesquisar parcela, genótipo ou outro dado<input id="arc-search" placeholder="Digite o código ou termo"></label></div><p id="arc-info" role="status"></p><div id="arc-metrics" class="resultgrid"></div>
+<section id="arc-fl-chart" hidden><h3>Contagem observada por data e parental</h3><p class="small">Ponto = média das contagens; barra vertical = mínimo e máximo. Sem denominador de amostragem, não representa porcentagem nem comprova sincronia floral.</p><div id="arc-legend" class="arc-legend"></div><div id="arc-plot" class="arc-plot" role="img" aria-label="Gráfico de contagens por data"></div><label>Consultar data observada<select id="arc-date"></select></label><div id="arc-tooltip" class="arc-tooltip" role="status"></div></section>
+<div class="actions"><button id="arc-csv" type="button" class="secondary" disabled>Exportar filtro CSV</button><button id="arc-print" type="button" class="secondary">Imprimir relatório / PDF</button></div>
+<div class="arc-table"><table id="arc-table"><thead></thead><tbody></tbody></table></div><div class="actions arc-pager"><button id="arc-prev" type="button" class="secondary">Anterior</button><span id="arc-page"></span><button id="arc-next" type="button" class="secondary">Próxima</button></div></div></section>
+<section id="backup" hidden class="panel"><h2>Proteja seus dados locais</h2><p>Exporte os dados salvos deste aparelho em um arquivo JSON. Guarde o arquivo em um local privado e restaure no mesmo AgroPlan em outro aparelho.</p><p class="small">Inclui planejamento, linhagens, qualidade de plantio, calendário, registros de campo, florescimento, pesquisa e histórico técnico de planilhas. Não inclui formulários ainda não salvos, estimativas da sessão ou dados da área da equipe.</p><p id="ap-backup-count" role="status"></p><button id="ap-backup-export" type="button">Baixar backup completo</button><hr><h3>Restaurar ou importar registros</h3><p class="small">O arquivo será conferido antes de salvar. Registros existentes serão preservados; conflitos ficam fora da importação. Se precisar restaurar uma cópia exata, use um aparelho ou perfil de navegador vazio. Feche outras abas do AgroPlan antes da restauração.</p><label>Arquivo de backup (.json)<input id="ap-backup-file" type="file" accept=".json,application/json"></label><p id="ap-backup-status" role="status" aria-live="polite"></p><button id="ap-backup-import" type="button" disabled>Importar registros novos</button></section>
 <div id="planejar" class="layout"><section><div class="panel"><h2>Dados do plantio</h2><div class="fields"><div><label for="fazenda">Fazenda / pivô</label><input id="fazenda" placeholder="Ex.: Fazenda A, pivô 04"></div><div><label for="area">Área total (hectares)</label><input id="area" type="number" min="0.01" step="any" value="71"></div><div><label for="linF">Linhas de fêmea</label><input id="linF" type="number" min="1" step="1" value="5"></div><div><label for="linM">Linhas de macho</label><input id="linM" type="number" min="1" step="1" value="2"></div><div><label for="codF">Código da linhagem fêmea</label><input id="codF" placeholder="Ex.: F001"></div><div><label for="codM">Código da linhagem macho</label><input id="codM" placeholder="Ex.: M001"></div></div>
 <h3>Espaçamentos editáveis (centímetros)</h3><div class="fields three"><div><label for="ff">Fêmea ↔ Fêmea</label><input id="ff" type="number" min="1" step="any" value="50"></div><div><label for="fm">Macho ↔ Fêmea</label><input id="fm" type="number" min="1" step="any" value="70"></div><div><label for="mm">Macho ↔ Macho</label><input id="mm" type="number" min="1" step="any" value="50"></div></div>
 <p class="small">Arranjo repetido conforme as quantidades de linhas informadas, com 2 transições entre macho e fêmea por conjunto, incluindo a passagem para o conjunto seguinte.</p>
@@ -58,7 +66,7 @@ body .panel,#trial-app .stats div{background:var(--surface);color:var(--ink);bor
 <details><summary>Método e coleta em campo</summary><p>Meça uma linha por vez. Para comparar regulagens, faça repetições em pontos diferentes e identifique cada ponto. Em plantas emergidas, uma distância longa também pode refletir falha de emergência.</p><p>O CV geral usa todos os intervalos: 100 × desvio-padrão amostral ÷ média. Com alvo informado, classificamos como múltiplo até 0,5× o alvo, aceitável acima de 0,5× e até 1,5×, e falho acima de 1,5×. A precisão é 100 × desvio-padrão amostral dos aceitáveis ÷ alvo e exige ao menos dois intervalos aceitáveis.</p><p><a href="https://crops.extension.iastate.edu/encyclopedia/plant-uniformity-measurements" target="_blank" rel="noopener">Iowa State University · uniformidade e índices de Kachman e Smith</a> · <a href="https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/476771/1/Semeaduramilho1.pdf" target="_blank" rel="noopener">Embrapa · avaliação da distribuição longitudinal</a></p></details>
 <h3>Histórico neste aparelho</h3><div id="listaAval" class="wide small"></div></section>
 <section id="agenda" class="panel addon"><div class="fields"><div><label>Data da atividade</label><input id="taskData" type="date"></div><div><label>Fazenda / pivô</label><input id="taskArea" placeholder="Pivô 04"></div><div><label>Atividade</label><select id="taskTipo"><option>Plantio</option><option>Avaliação de emergência</option><option>Avaliação de distribuição</option><option>Inspeção de campo</option><option>Florescimento</option><option>Despendoamento</option></select></div><div><label>Observação</label><input id="taskNota" placeholder="Ex.: conferir população"></div></div><div class="actions"><button id="addTask">Adicionar à agenda</button></div><div id="listaTask" class="wide small"></div></section>
-<section id="flores" class="panel"><style>
+<section id="flores" class="panel"><p><a data-page class="arc-shortcut" href="?modulo=historico-tecnico&tipo=florescimento">Ver contagens importadas e gráfico histórico por data ›</a></p><style>
 body #flores.panel{padding:0;background:transparent;border:0}
 #flores #fl-app{--fl-accent:#adeda6;--fl-surface:#202927;--fl-border:#394d43}
 #flores .fl-block{background:var(--fl-surface);border:1px solid var(--fl-border);border-radius:14px;padding:clamp(14px,2vw,22px);margin:14px 0}
@@ -118,7 +126,7 @@ body #flores.panel{padding:0;background:transparent;border:0}
 <details class="fl-block" open><summary>Contagens registradas</summary><div class="wide"><table class="fl-table"><thead><tr><th>Parental</th><th>Data</th><th>Pólen</th><th>Est. apontando</th><th>Est. receptivo</th><th>Técnico</th><th>Ações</th></tr></thead><tbody id="fl-counts"></tbody></table></div></details>
 <details class="fl-block"><summary>Histórico de alterações</summary><ul id="fl-audit" class="fl-audit"></ul></details>
 </div></div>
-<details id="fl-legacy" class="fl-block"><summary>Registro avulso de florescimento (modelo anterior)</summary><form data-kind="flores"><div class="fields"><label>Campo / pivô<input name="Campo / pivô" required maxlength="160"></label><label>Data<input name="Data" required type="date"></label><label>Técnico<input name="Técnico" required maxlength="160"></label><label>Ponto<input name="Ponto" required maxlength="160"></label><label>Material<input name="Material" required maxlength="160"></label><label>Grupo<select name="Grupo"><option>M1</option><option>M2</option><option>F1</option><option>F2</option></select></label><label>Indicador<select name="Indicador"><option>Liberação de pólen</option><option>Estigmas receptivos</option></select></label><label>Plantas avaliadas<input name="Plantas avaliadas" required type="number" min="1" step="1"></label><label>Plantas com o indicador<input name="Plantas com o indicador" required type="number" min="0" step="1"></label><label>Observação<input name="Observação"  maxlength="160"></label></div><div class="actions"><button type="button" data-gps>Marcar GPS</button><output></output></div><button>Registrar florescimento</button></form><p role="status"></p></details></section><section id="desp" class="panel"><form data-kind="desp"><div class="fields"><label>Campo / pivô<input name="Campo / pivô" required maxlength="160"></label><label>Data<input name="Data" required type="date"></label><label>Técnico<input name="Técnico" required maxlength="160"></label><label>Ponto<input name="Ponto" required maxlength="160"></label><label>Material<input name="Material" required maxlength="160"></label><label>Plantas avaliadas<input name="Plantas avaliadas" required type="number" min="1" step="1"></label><label>Pendão inteiro<input name="Pendão inteiro" required type="number" min="0" step="1"></label><label>Pendão parcial<input name="Pendão parcial" required type="number" min="0" step="1"></label><label>Perfilho<input name="Perfilho" required type="number" min="0" step="1"></label><label>Fêmea liberando pólen<input name="Fêmea liberando pólen" required type="number" min="0" step="1"></label><label>Fora de tipo<input name="Fora de tipo" required type="number" min="0" step="1"></label><label>Ação<input name="Ação"  maxlength="160"></label><label>Responsável pela ação<input name="Responsável pela ação"  maxlength="160"></label><label>Reinspeção<input name="Reinspeção"  type="date"></label><label>Observação<input name="Observação"  maxlength="160"></label></div><div class="actions"><button type="button" data-gps>Marcar GPS</button><output></output></div><button>Registrar despendoamento</button></form><p role="status"></p></section><section id="estimativa" class="panel">
+<details id="fl-legacy" class="fl-block"><summary>Registro avulso de florescimento (modelo anterior)</summary><form data-kind="flores"><div class="fields"><label>Campo / pivô<input name="Campo / pivô" required maxlength="160"></label><label>Data<input name="Data" required type="date"></label><label>Técnico<input name="Técnico" required maxlength="160"></label><label>Ponto<input name="Ponto" required maxlength="160"></label><label>Material<input name="Material" required maxlength="160"></label><label>Grupo<select name="Grupo"><option>M1</option><option>M2</option><option>F1</option><option>F2</option></select></label><label>Indicador<select name="Indicador"><option>Liberação de pólen</option><option>Estigmas receptivos</option></select></label><label>Plantas avaliadas<input name="Plantas avaliadas" required type="number" min="1" step="1"></label><label>Plantas com o indicador<input name="Plantas com o indicador" required type="number" min="0" step="1"></label><label>Observação<input name="Observação"  maxlength="160"></label></div><div class="actions"><button type="button" data-gps>Marcar GPS</button><output></output></div><button>Registrar florescimento</button></form><p role="status"></p></details></section><section id="desp" class="panel"><p><a data-page class="arc-shortcut" href="?modulo=historico-tecnico&tipo=despendoamento">Consultar relatórios históricos por ponto e bloco ›</a></p><form data-kind="desp"><div class="fields"><label>Campo / pivô<input name="Campo / pivô" required maxlength="160"></label><label>Data<input name="Data" required type="date"></label><label>Técnico<input name="Técnico" required maxlength="160"></label><label>Ponto<input name="Ponto" required maxlength="160"></label><label>Material<input name="Material" required maxlength="160"></label><label>Plantas avaliadas<input name="Plantas avaliadas" required type="number" min="1" step="1"></label><label>Pendão inteiro<input name="Pendão inteiro" required type="number" min="0" step="1"></label><label>Pendão parcial<input name="Pendão parcial" required type="number" min="0" step="1"></label><label>Perfilho<input name="Perfilho" required type="number" min="0" step="1"></label><label>Fêmea liberando pólen<input name="Fêmea liberando pólen" required type="number" min="0" step="1"></label><label>Fora de tipo<input name="Fora de tipo" required type="number" min="0" step="1"></label><label>Ação<input name="Ação"  maxlength="160"></label><label>Responsável pela ação<input name="Responsável pela ação"  maxlength="160"></label><label>Reinspeção<input name="Reinspeção"  type="date"></label><label>Observação<input name="Observação"  maxlength="160"></label></div><div class="actions"><button type="button" data-gps>Marcar GPS</button><output></output></div><button>Registrar despendoamento</button></form><p role="status"></p></section><section id="estimativa" class="panel">
 <h2>Estimativa por amostragem</h2><p class="small">Informe os totais de cada amostragem e de todas as espigas coletadas. O resultado é uma projeção, não uma produtividade garantida.</p>
 <label>Método de amostragem<select id="epMethod"><option value="custom">Personalizado</option><option value="hybrid">Pivô 54 · Híbrido 4×2 (65 cm)</option><option value="parent">Pivô 54 · Multiplicação de parental (50 cm)</option></select></label>
 <p id="epMethodInfo" class="hint" hidden>Informe 16 contagens de plantas com espiga viável, uma por linha de 10 m (4 linhas em cada um dos 4 blocos), e o total de grãos das 16 espigas. Aproveitamento de 60% e sacos de 60.000 sementes.</p>
@@ -145,7 +153,7 @@ body #flores.panel{padding:0;background:transparent;border:0}
 <div class="wide"><table><thead><tr><th>Material</th><th>Grãos/espiga</th><th>Espaçamento real</th><th>Bruto após área (sacos/ha)</th><th>Com aproveitamento (sacos/ha)</th><th>Simulação (sacos/ha)</th><th></th></tr></thead><tbody id="epTable"></tbody></table></div>
 <div class="actions"><button class="secondary" type="button" id="epClear">Limpar comparação</button></div>
 <details><summary>Como a estimativa é calculada</summary><p>Grãos/espiga = total de grãos ÷ espigas coletadas. Metros lineares = número de amostragens × linhas por amostragem × comprimento de cada linha. Área amostrada = metros lineares × espaçamento em metros. Plantas/ha equivalente = total de plantas × 10.000 ÷ área amostrada. Sacos brutos/ha após desconto de área = plantas/ha equivalente × grãos/espiga × fração de área produtiva ÷ sementes por saco. Sacos estimados/ha = sacos brutos × fração de aproveitamento. A simulação mantém a densidade linear observada e altera apenas o espaçamento.</p><p>As perdas são hipóteses, não uma medição. Use amostras representativas do talhão; não confunda grãos totais com médias nem plantas produtivas com população total.</p></details>
-</section><section id="pesquisa" class="panel"><div id="trial-app">
+</section><section id="pesquisa" class="panel"><p><a data-page class="arc-shortcut" href="?modulo=historico-tecnico&tipo=parcelas">Buscar parcelas, genótipos e croquis em planilhas ›</a></p><p><a data-page class="arc-shortcut" href="?modulo=historico-tecnico&tipo=pesquisa">Consultar cadernos e avaliações de pesquisa ›</a></p><div id="trial-app">
 <style>
 #trial-app label{font-size:.92rem}#trial-app textarea{border:1px solid #bbcfbf;border-radius:9px;width:100%;font:inherit;padding:10px}#trial-app .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}#trial-app .tabs button{background:#edf4ef;color:#204832}#trial-app .tabs button[aria-pressed=true]{background:#155d43;color:white}#trial-app .scroll{overflow:auto}#trial-app table{min-width:350px}#trial-app output{display:block;margin:10px 0}#trial-app .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}#trial-app .stats div{padding:12px;background:var(--well);border-radius:9px}#trial-app .stats b{display:block;font-size:1.3rem}#trial-app img{max-width:100%;max-height:280px}#trial-app details{margin:12px 0}
 </style>
@@ -331,7 +339,7 @@ const el=id=>document.getElementById(id);
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
 const fmt=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:2});
 const sections=[...document.querySelectorAll('main > section, #planejar')];
-const pages = {registros:['registros','Registros e aplicações'],backup:['backup','Backup e restauração'],conhecimento:['conhecimento','Conhecimento agronômico'],estimativa:['estimativa-de-producao','Estimativa de produção de sementes'],ferramentas:['ferramentas','Ferramentas do Agrônomo'],"planejar": ["planejamento", "Planejamento"], "linhagens": ["linhagens", "Linhagens"], "agenda": ["calendario", "Calendário"], "avaliacoes": ["qualidade-do-plantio", "Qualidade do plantio"], "flores": ["florescimento", "Florescimento"], "desp": ["despendoamento", "Despendoamento"], "pesquisa": ["pesquisa-de-producao", "Pesquisa de produção"], "diario": ["painel-diario", "Painel diário"], "relatorio": ["relatorios", "Relatórios"]};
+const pages = {arquivo:['historico-tecnico','Histórico técnico e planilhas'],registros:['registros','Registros e aplicações'],backup:['backup','Backup e restauração'],conhecimento:['conhecimento','Conhecimento agronômico'],estimativa:['estimativa-de-producao','Estimativa de produção de sementes'],ferramentas:['ferramentas','Ferramentas do Agrônomo'],"planejar": ["planejamento", "Planejamento"], "linhagens": ["linhagens", "Linhagens"], "agenda": ["calendario", "Calendário"], "avaliacoes": ["qualidade-do-plantio", "Qualidade do plantio"], "flores": ["florescimento", "Florescimento"], "desp": ["despendoamento", "Despendoamento"], "pesquisa": ["pesquisa-de-producao", "Pesquisa de produção"], "diario": ["painel-diario", "Painel diário"], "relatorio": ["relatorios", "Relatórios"]};
 function currentModule(){
  const url=new URL(location.href);
  const legacy=url.hash.slice(1);
@@ -1628,7 +1636,7 @@ if(storageOK)render();
 'use strict';
 const $=id=>document.getElementById(id);
 const format='agroplan-local-backup';
-const known=new Set(['agroplan_v2_plans','agroplan_v3_mat','agroplan_v3_aval','agroplan_v3_task','agroplan_v4_registros','agroplan_flowering_v1']);
+const known=new Set(['agroplan_v2_plans','agroplan_v3_mat','agroplan_v3_aval','agroplan_v3_task','agroplan_v4_registros','agroplan_flowering_v1','agroplan_archive_v1']);
 const research=k=>/^agroplan_research_[^/]+\/[\w:.-]+$/.test(k);
 const allowed=k=>known.has(k)||research(k);
 const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
@@ -1637,6 +1645,7 @@ const validRecord=r=>object(r)&&str(r.id)&&str(r.tipo)&&str(r.campo)&&str(r.dia)
 function valid(k,v){
  if(research(k))return object(v)&&str(v.ensaio)&&str(v.chave)&&k==='agroplan_research_'+v.ensaio+'/'+v.chave&&Number.isInteger(v.versao)&&object(v.dados);
  if(!Array.isArray(v)||!v.every(object))return false;
+ if(k==='agroplan_archive_v1')return v.every(d=>str(d.id)&&str(d.name)&&str(d.category)&&Array.isArray(d.tables)&&d.tables.every(t=>object(t)&&str(t.name)&&Array.isArray(t.headers)&&t.headers.every(str)&&Array.isArray(t.rows)&&t.rows.every(row=>Array.isArray(row)&&row.every(x=>x===null||str(x)||typeof x==='number'||typeof x==='boolean'))));
  if(k==='agroplan_v4_registros')return v.every(validRecord);
  if(k==='agroplan_flowering_v1')return v.every(t=>str(t.id)&&str(t.name)&&str(t.field)&&Array.isArray(t.lines)&&Array.isArray(t.counts)&&Array.isArray(t.audit)&&t.lines.every(l=>object(l)&&str(l.id)&&str(l.gen)&&str(l.plant)&&['F','M'].includes(l.role))&&t.counts.every(c=>object(c)&&str(c.id)&&str(c.lineId)&&str(c.date))&&t.audit.every(object));
  if(k==='agroplan_v3_mat')return v.every(r=>str(r.codigo)&&str(r.tipo));
@@ -1673,7 +1682,7 @@ function canonical(v){
  return JSON.stringify(v);
 }
 function identity(k,r){
- if(k==='agroplan_v4_registros'||k==='agroplan_flowering_v1')return 'id:'+r.id;
+ if(k==='agroplan_v4_registros'||k==='agroplan_flowering_v1'||k==='agroplan_archive_v1')return 'id:'+r.id;
  if(k==='agroplan_v3_mat')return 'material:'+r.codigo.toLowerCase()+'|'+r.tipo;
  return 'conteudo:'+canonical(r);
 }
@@ -1759,6 +1768,181 @@ for(const form of document.querySelectorAll('form[data-kind]')){
 window.addEventListener('agroplan:registro-salvo',()=>{showRecords();updateCount()});
 window.addEventListener('agroplan:pagina',()=>{if(!$('registros').hidden)showRecords();if(!$('backup').hidden)updateCount()});
 showRecords();updateCount();
+})();
+
+</script><script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id),key='agroplan_archive_v1',pageSize=50;
+const canon=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+const cell=v=>v===null||v===undefined?'':String(v);
+const real=v=>typeof v==='number'&&Number.isFinite(v)?v:typeof v==='string'&&v.trim()!==''&&/^[-+]?\d+(?:[.,]\d+)?$/.test(v.trim())?Number(v.replace(',','.')):null;
+const fmt=n=>Number(n).toLocaleString('pt-BR',{maximumFractionDigits:2});
+const text=(tag,v)=>{const x=document.createElement(tag);x.textContent=v;return x};
+const col=(headers,n)=>headers.findIndex(h=>canon(h)===canon(n));
+const stored=()=>{const x=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(x))throw Error('Histórico local inválido. Faça backup antes de corrigir.');return x};
+let selectedFiles=[],pg=0,activeRows=[],selectedTable=null,selectedBook=null,lastView='',visible=new Set(),chartGroups=[],chartDays=[];
+function iso(v,date1904=false){
+ if(v===''||v===null)return '';
+ if(typeof v==='number'&&v>=1&&v<100000){return new Date((Math.round(v)+(date1904?1462:0)-25569)*86400000).toISOString().slice(0,10)}
+ const s=cell(v).trim(),i=s.match(/^(\d{4})-(\d{2})-(\d{2})(?:$|[ T])/),b=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+ const out=i?i.slice(1,4).join('-'):b?b[3]+'-'+b[2].padStart(2,'0')+'-'+b[1].padStart(2,'0'):'';
+ return out&&Number.isFinite(Date.parse(out))&&new Date(out+'T00:00:00Z').toISOString().slice(0,10)===out?out:s;
+}
+function sheetTable(name,rows,date1904=false){
+ rows=rows.filter(r=>r.some(v=>cell(v).trim()!==''));if(!rows.length)return null;
+ const sn=canon(name);if(['grafico','capa','dados da area e tratamentos'].includes(sn))return null;
+ let hi=-1,kind='tabela';
+ for(let i=0;i<Math.min(8,rows.length);i++){
+  const h=rows[i].map(canon),has=(...a)=>a.every(k=>h.includes(k));
+  if(has('femea/macho','tipo','data','florescidas','estigma apontando','estigma receptivo')){hi=i;kind='florescimento';break}
+  if(has('parcela','genotipo')){hi=i;kind='parcelas';break}
+  if(has('ponto','plantas avaliadas','com pendao')){hi=i;kind='despendoamento';break}
+  if(has('genotype','general order','data de plantio')||has('categoria','classe/ alvo','formulas/produtos comercial')){hi=i;kind='pesquisa';break}
+ }
+ if(hi<0&&['resumo','blocos','excluidos'].includes(sn))hi=0;
+ if(hi<0&&sn!=='croqui'&&sn!=='nº ensaio e excluidos')return null;
+ const width=Math.min(100,Math.max(...rows.map(r=>r.length)));
+ const headers=hi<0?Array.from({length:width},(_,i)=>'Coluna '+(i+1)):Array.from({length:width},(_,i)=>cell(rows[hi][i]).trim()||'Coluna '+(i+1));
+ const data=rows.slice(hi+1).map(r=>headers.map((h,i)=>{
+  let v=r[i]??null;const n=canon(h);
+  if(n==='data'||n==='data de plantio'||n==='p50%   (data)'||n.startsWith('data da recomendacao')||n==='s50 %')v=iso(v,date1904);
+  return v;
+ }));
+ return {name,kind,headers,rows:data};
+}
+function category(tables){
+ for(const p of ['florescimento','despendoamento','parcelas','pesquisa'])if(tables.some(t=>t.kind===p))return p;
+ return 'pesquisa';
+}
+async function excel(file){
+ if(!/\.xlsx$/i.test(file.name)||file.size>15*1024*1024)throw Error('Use um Excel .xlsx de até 15 MB.');
+ const bytes=await file.arrayBuffer(),digest=await crypto.subtle.digest('SHA-256',bytes);
+ const id=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
+ const zip=await JSZip.loadAsync(bytes),parser=new DOMParser();
+ const xml=async path=>{const f=zip.file(path);if(!f)throw Error('Parte do Excel não encontrada.');const raw=await f.async('string');if(raw.length>22e6)throw Error('Aba muito grande para importação local.');const d=parser.parseFromString(raw,'application/xml');if(d.getElementsByTagName('parsererror').length)throw Error('XML inválido.');return d};
+ const book=await xml('xl/workbook.xml'),rels=await xml('xl/_rels/workbook.xml.rels'),shared=zip.file('xl/sharedStrings.xml')?[...(await xml('xl/sharedStrings.xml')).getElementsByTagName('si')].map(n=>Array.from(n.getElementsByTagName('t')).map(t=>t.textContent).join('')):[];
+ const props=book.getElementsByTagName('workbookPr')[0],date1904=['1','true'].includes(props?.getAttribute('date1904'));
+ const tables=[];
+ for(const sheet of book.getElementsByTagName('sheet')){
+  const name=sheet.getAttribute('name'),sn=canon(name);
+  if(['grafico','capa','dados da area e tratamentos'].includes(sn))continue;
+  const rid=sheet.getAttribute('r:id'),target=[...rels.getElementsByTagName('Relationship')].find(x=>x.getAttribute('Id')===rid&&x.getAttribute('TargetMode')!=='External')?.getAttribute('Target');
+  if(!target)continue;
+  const path=new URL(target,'https://local/xl/workbook.xml').pathname.slice(1);if(!path.startsWith('xl/worksheets/'))continue;
+  const doc=await xml(path),rows=[];
+  for(const row of doc.getElementsByTagName('row')){
+   if(rows.length>=10000)throw Error('Aba com mais de 10 mil linhas úteis.');
+   const arr=[];
+   for(const c of row.getElementsByTagName('c')){
+    const m=c.getAttribute('r')?.match(/^[A-Z]+/);if(!m)continue;let i=[...m[0]].reduce((a,b)=>a*26+b.charCodeAt(0)-64,0)-1;if(i>=100)continue;
+    const type=c.getAttribute('t'),v=c.getElementsByTagName('v')[0]?.textContent;
+    let val=null;
+    if(type==='s')val=shared[Number(v)]??null;else if(type==='inlineStr')val=[...c.getElementsByTagName('t')].map(n=>n.textContent).join('');else if(type==='str'||type==='d')val=v??null;else if(type==='b')val=v==='1';else if(type!=='e'&&v!==undefined&&v!=='')val=Number.isFinite(Number(v))?Number(v):v;
+    if(val!==null&&val!=='')arr[i]=val;
+   }
+   if(arr.some(v=>v!==null&&v!==undefined&&v!==''))rows.push(arr);
+  }
+  const t=sheetTable(name,rows,date1904);if(t)tables.push(t);
+ }
+ if(!tables.length)throw Error('Não encontrei abas técnicas compatíveis.');
+ return {id,name:file.name,category:category(tables),tables};
+}
+$('arc-files').onchange=e=>{selectedFiles=[...e.target.files];$('arc-status').textContent=selectedFiles.length+' arquivo(s) selecionado(s).';$('arc-import').disabled=!selectedFiles.length};
+$('arc-import').onclick=async()=>{
+ if(!selectedFiles.length)return;const btn=$('arc-import');btn.disabled=true;let books=[];
+ const issues=[];let dup=0;
+ try{
+  for(const f of selectedFiles){try{books.push(await excel(f))}catch(e){issues.push(f.name+': '+e.message)}}
+  const current=stored(),ids=new Set(current.map(b=>b.id)),added=[];
+  for(const b of books){if(ids.has(b.id)){dup++;continue}ids.add(b.id);added.push(b)}
+  if(added.length)localStorage.setItem(key,JSON.stringify(current.concat(added)));
+  $('arc-status').textContent=added.length+' arquivo(s) importado(s); '+dup+' duplicado(s) ignorado(s). '+issues.join(' | ');
+  selectedFiles=[];$('arc-files').value='';if(added.length){$('arc-category').value='';populateBooks(added[0].id)}
+ }catch(e){$('arc-status').textContent='Importação não concluída: '+e.message+' Os dados anteriores foram mantidos.'}
+ finally{btn.disabled=!selectedFiles.length}
+};
+function options(sel,arr,wanted){sel.replaceChildren();for(const [value,label] of arr){const o=text('option',label);o.value=value;sel.append(o)}if(arr.some(x=>x[0]===wanted))sel.value=wanted}
+function populateBooks(wanted=$('arc-dataset').value){
+ try{const all=stored(),cat=$('arc-category').value,list=all.filter(b=>!cat||b.category===cat);options($('arc-dataset'),list.map(b=>[b.id,b.name]),wanted);selectedBook=list.find(x=>x.id===$('arc-dataset').value)||null;
+  const oldSheet=$('arc-sheet').value;options($('arc-sheet'),selectedBook?.tables.map((t,i)=>[String(i),t.name])||[],oldSheet);
+  if(selectedBook&&selectedBook.id!==lastView){const i=selectedBook.tables.findIndex(t=>t.kind===selectedBook.category);if(i>=0)$('arc-sheet').value=String(i)}
+  lastView=selectedBook?.id||'';pg=0;render();
+ }catch(e){$('arc-info').textContent=e.message}
+}
+function metric(k,v){const d=document.createElement('div');d.className='stat';d.append(text('span',k),text('strong',v));$('arc-metrics').append(d)}
+function calcMetrics(t,rows){
+ $('arc-metrics').replaceChildren();metric('Linhas no filtro',rows.length);
+ if(t.kind==='parcelas'){const g=col(t.headers,'genotipo'),gen=rows.map(r=>cell(r[g]).trim()).filter(Boolean),buffer=gen.filter(v=>canon(v)==='buffer').length;metric('Parcelas buffer',buffer);metric('Genótipos distintos',new Set(gen.filter(v=>canon(v)!=='buffer').map(canon)).size)}
+ if(t.kind==='despendoamento'){const ns=col(t.headers,'Plantas avaliadas'),pn=col(t.headers,'Com pendão'),pp=col(t.headers,'PP'),es=col(t.headers,'Estigma receptivo');
+  const pairs=(i)=>rows.map(r=>[real(r[ns]),real(r[i])]).filter(([n,v])=>n!==null&&n>0&&v!==null&&v>=0&&v<=n);
+  const stat=(label,i)=>{const a=pairs(i),n=a.reduce((s,v)=>s+v[0],0);metric(label,n?fmt(a.reduce((s,v)=>s+v[1],0)/n*100)+'% ('+a.length+' pts)':'—')};
+  metric('Plantas avaliadas',rows.reduce((s,r)=>s+(real(r[ns])||0),0));stat('Com pendão · ponderado',pn);stat('PP · ponderado',pp);stat('Estigma receptivo · ponderado',es)
+ }
+ if(t.kind==='florescimento'){metric('Datas observadas',new Set(rows.map(r=>iso(r[col(t.headers,'Data')])).filter(Boolean)).size);metric('Parentais distintos',new Set(rows.map(r=>cell(r[col(t.headers,'Fêmea/Macho')]))).size)}
+}
+function computeGroups(t,rows){
+ const idx=col(t.headers,'Fêmea/Macho'),type=col(t.headers,'Tipo'),date=col(t.headers,'Data'),groups=new Map();
+ for(const r of rows){
+  const d=iso(r[date]);if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!Number.isFinite(Date.parse(d)))continue;
+  for(const [indicator,h] of [['Florescidas','Florescidas'],['Estigma apontando','Estigma apontando'],['Estigma receptivo','Estigma receptivo']]){
+   const val=real(r[col(t.headers,h)]);if(val===null||val<0)continue;
+   const parent=cell(r[idx]),flower=cell(r[type]),name=parent+' · '+flower+' · '+indicator;
+   if(!groups.has(name))groups.set(name,{name,indicator,dates:new Map()});
+   const g=groups.get(name);if(!g.dates.has(d))g.dates.set(d,[]);g.dates.get(d).push(val)
+  }
+ }
+ return [...groups.values()].map(g=>({...g,points:[...g.dates.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([d,values])=>({d,values,lo:Math.min(...values),hi:Math.max(...values),mean:values.reduce((s,x)=>s+x,0)/values.length}))}));
+}
+const colors=['#63b5ff','#ff9355','#eb76a0','#72e1b2','#e8c14c','#ad93fa','#67dce3','#ffadce','#9fe278','#e1acff','#f0deb1','#fd805e'];
+const svg=(name,attrs={},txt)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',name);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(txt!==undefined)n.textContent=txt;return n};
+function chart(t,rows){
+ const box=$('arc-fl-chart');box.hidden=t.kind!=='florescimento';if(box.hidden)return;
+ chartGroups=computeGroups(t,rows);const old=$('arc-date').value;
+ chartDays=[...new Set(chartGroups.flatMap(g=>g.points.map(p=>p.d)))].sort();options($('arc-date'),chartDays.map(d=>[d,d.split('-').reverse().join('/')]),old);
+ visible=new Set(chartGroups.map(g=>g.name));const legend=$('arc-legend');legend.replaceChildren();
+ chartGroups.forEach((g,i)=>{g.color=colors[i%colors.length];const label=document.createElement('label'),ck=document.createElement('input'),sw=text('span','●');ck.type='checkbox';ck.checked=true;sw.style.color=g.color;
+  ck.onchange=()=>{if(ck.checked)visible.add(g.name);else visible.delete(g.name);drawChart();tooltip()};label.append(ck,sw,document.createTextNode(g.name));legend.append(label)});
+ drawChart();tooltip();
+}
+function tooltip(){
+ const d=$('arc-date').value,root=$('arc-tooltip');root.replaceChildren();if(!d){root.append(text('p','Nenhum valor de contagem para exibir.'));return}
+ root.append(text('h4',d.split('-').reverse().join('/')));
+ for(const g of chartGroups.filter(g=>visible.has(g.name))){const p=g.points.find(x=>x.d===d);if(!p)continue;const line=text('p','');const mark=text('strong','● ');mark.style.color=g.color;line.append(mark,document.createTextNode(g.name+': média '+fmt(p.mean)+' • mín. '+fmt(p.lo)+' • máx. '+fmt(p.hi)+' • n='+p.values.length+' • valores: '+p.values.map(fmt).join(', ')));root.append(line)}
+}
+function choose(d){$('arc-date').value=d;tooltip()}
+function drawChart(){
+ const root=$('arc-plot');root.replaceChildren();const groups=chartGroups.filter(g=>visible.has(g.name)),points=groups.flatMap(g=>g.points);
+ if(!points.length){root.append(text('p','Sem contagens selecionadas.'));return}
+ const W=680,H=410,L=55,R=W-24,T=25,B=H-60,maxVal=Math.max(1,...points.map(p=>p.hi)),step=Math.max(1,Math.ceil(maxVal/5)),max=step*5;
+ const dates=chartDays.map(d=>Date.parse(d)),minD=Math.min(...dates),maxD=Math.max(...dates),X=d=>minD===maxD?(L+R)/2:L+(Date.parse(d)-minD)/(maxD-minD)*(R-L),Y=v=>B-v/max*(B-T);
+ const graph=svg('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'Contagens absolutas por data; toque para consultar valores'});root.append(graph);
+ for(let i=0;i<=5;i++){const y=Y(i*step);graph.append(svg('line',{x1:L,y1:y,x2:R,y2:y,stroke:'#45534d'}),svg('text',{x:L-8,y:y+5,fill:'#cddbd0','font-size':15,'text-anchor':'end'},i*step))}
+ const tick=chartDays.length>7?Math.ceil(chartDays.length/6):1;
+ chartDays.forEach((d,i)=>{if(i%tick!==0&&i!==chartDays.length-1)return;const x=X(d);graph.append(svg('line',{x1:x,y1:T,x2:x,y2:B,stroke:'#45534d'}),svg('text',{x,y:B+22,fill:'#cddbd0','font-size':13,'text-anchor':'middle'},d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(2,4)))});
+ graph.append(svg('text',{x:W/2,y:H-9,fill:'#cddbd0','font-size':16,'text-anchor':'middle'},'Data de avaliação'),svg('text',{x:16,y:(T+B)/2,transform:'rotate(-90 16 '+(T+B)/2+')',fill:'#cddbd0','font-size':14,'text-anchor':'middle'},'Plantas (contagem observada)'));
+ groups.forEach((g,i)=>{const shift=(i-(groups.length-1)/2)*Math.min(9,55/Math.max(1,groups.length));const pts=g.points.map(p=>({...p,x:X(p.d)+shift,y:Y(p.mean)}));if(pts.length>1)graph.append(svg('polyline',{points:pts.map(p=>p.x+','+p.y).join(' '),fill:'none',stroke:g.color,'stroke-width':2,'stroke-dasharray':g.indicator==='Estigma receptivo'?'5 4':''}));
+  for(const p of pts){const bar=svg('g',{tabindex:0,role:'button','aria-label':g.name+' '+p.d+' média '+fmt(p.mean)+' mínimo '+fmt(p.lo)+' máximo '+fmt(p.hi)});bar.append(svg('line',{x1:p.x,y1:Y(p.lo),x2:p.x,y2:Y(p.hi),stroke:g.color,'stroke-width':4}),svg('line',{x1:p.x-4,y1:Y(p.lo),x2:p.x+4,y2:Y(p.lo),stroke:g.color,'stroke-width':2}),svg('line',{x1:p.x-4,y1:Y(p.hi),x2:p.x+4,y2:Y(p.hi),stroke:g.color,'stroke-width':2}));
+   if(g.indicator==='Estigma apontando')bar.append(svg('polygon',{points:p.x+','+(p.y-6)+' '+(p.x-6)+','+(p.y+5)+' '+(p.x+6)+','+(p.y+5),fill:g.color}));else bar.append(svg('circle',{cx:p.x,cy:p.y,r:5,fill:g.color,stroke:'#171e1b','stroke-width':1}));
+   bar.append(svg('title',{},g.name+' · '+p.d+' · média '+fmt(p.mean)+' · '+p.values.map(fmt).join(', ')));bar.onclick=()=>choose(p.d);bar.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(p.d)}};graph.append(bar)}
+ });
+}
+function render(){
+ selectedTable=selectedBook?.tables[Number($('arc-sheet').value||0)]||null;
+ const table=$('arc-table'),head=table.querySelector('thead'),body=table.querySelector('tbody');head.replaceChildren();body.replaceChildren();$('arc-metrics').replaceChildren();$('arc-fl-chart').hidden=true;
+ if(!selectedTable){activeRows=[];$('arc-info').textContent='Importe uma planilha técnica para consultar.';$('arc-page').textContent='0 / 0';$('arc-csv').disabled=$('arc-prev').disabled=$('arc-next').disabled=true;return}
+ const q=canon($('arc-search').value);activeRows=selectedTable.rows.filter(r=>!q||r.some(x=>canon(x).includes(q)));pg=Math.min(pg,Math.max(0,Math.ceil(activeRows.length/pageSize)-1));
+ $('arc-info').textContent=selectedBook.name+' · '+selectedTable.name+' · '+activeRows.length+' de '+selectedTable.rows.length+' linhas.';
+ const tr=document.createElement('tr');selectedTable.headers.forEach(h=>tr.append(text('th',h)));head.append(tr);
+ for(const r of activeRows.slice(pg*pageSize,(pg+1)*pageSize)){const tr=document.createElement('tr');selectedTable.headers.forEach((_,i)=>tr.append(text('td',cell(r[i]))));body.append(tr)}
+ $('arc-page').textContent=(activeRows.length?pg+1:0)+' / '+Math.ceil(activeRows.length/pageSize);$('arc-prev').disabled=pg===0;$('arc-next').disabled=(pg+1)*pageSize>=activeRows.length;$('arc-csv').disabled=!activeRows.length;
+ calcMetrics(selectedTable,activeRows);chart(selectedTable,activeRows);
+}
+$('arc-category').onchange=()=>populateBooks();$('arc-dataset').onchange=()=>populateBooks();$('arc-sheet').onchange=$('arc-search').oninput=()=>{pg=0;render()};$('arc-date').onchange=tooltip;$('arc-prev').onclick=()=>{pg--;render()};$('arc-next').onclick=()=>{pg++;render()};
+$('arc-csv').onclick=()=>{if(!selectedTable)return;const quote=v=>{let s=cell(v);if(/^[=+\-@\t\r]/.test(s)&&typeof v!=='number')s="'"+s;return '"'+s.replaceAll('"','""')+'"'};const csv='\uFEFF'+[selectedTable.headers,...activeRows].map(r=>r.map(quote).join(';')).join('\r\n');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='AgroPlan-historico-'+selectedTable.name.replace(/[^\w-]/g,'_')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+$('arc-print').onclick=()=>window.print();
+function navigate(){if(!$('arquivo').hidden){const cat=new URL(location.href).searchParams.get('tipo');if(['florescimento','parcelas','pesquisa','despendoamento'].includes(cat))$('arc-category').value=cat;populateBooks()}}
+window.addEventListener('agroplan:pagina',navigate);navigate();
 })();
 
 </script></body></html>
